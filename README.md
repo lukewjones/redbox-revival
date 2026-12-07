@@ -1,0 +1,43 @@
+# Pay for the movie. Not the month.
+
+A concept site welcoming Redbox back. Not affiliated with Redbox. Every title,
+price and figure is illustrative.
+
+One static page: Next.js (App Router), React, TypeScript strict. No backend.
+
+```bash
+npm install
+npm run dev        # http://localhost:3217 via .claude/launch.json, or any port
+npm run build      # static export to out/
+npm run serve      # serve out/ on http://127.0.0.1:3218
+npm run typecheck
+```
+
+## Where things live
+
+- `src/content/` — the invented data and its types. A title has one tier; a
+  tier's flag and ink are fixed by its id; poster art can't use the brand red;
+  one-sheets can only name titles that exist.
+- `src/lib/money.ts` — branded cents and the year-of-subscriptions-vs-rentals
+  comparison, including the verdicts that go against the argument.
+- `src/art/` — every illustration, as pure SVG components built from
+  `primitives.tsx` and the palette in `globals.css`. Server-rendered.
+- `src/motion/` — the scroll engine. `director.ts` holds the one passive scroll
+  listener and the single read-then-write animation frame. `Hold` and `Reveal`
+  register elements through ref callbacks. No React state is touched on scroll.
+  `query.ts` decides motion and pinning once, in `<head>`, before first paint.
+- `src/kiosk/` — the live layer over the machine: the glass and the slot.
+- `src/sections/` — the page, top to bottom: hero, switch it back on, how it
+  works, prices, the math (one pinned sequence, with the calculator folded
+  under it), snack night, this week, find one, welcome
+  back, and the billboard as the footer.
+
+## Motion rules
+
+- Holds pin only with motion allowed, a fine pointer, and a window at least
+  880 × 680. Otherwise they are ordinary sections with every beat visible.
+- Each hold says how long it holds, counts its beats, and has a skip link.
+- Things arrive once and then stay still. The exceptions are deliberate: the
+  "Now showing" ticker (pauses on hover or focus), the lot lights warming up on
+  load, and the switch that powers the 2024 machine back on.
+- Everything that moves stands down under reduced motion.

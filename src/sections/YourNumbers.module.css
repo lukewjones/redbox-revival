@@ -1,0 +1,70 @@
+.band {
+  padding-block: var(--s-4);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-height: var(--target);
+  padding-block: var(--s-3);
+  cursor: pointer;
+  list-style: none;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary:hover .chev {
+  background: var(--c-lamp);
+}
+
+/* A round button with a plus that turns to a cross when open. */
+.chev {
+  position: relative;
+  flex: none;
+  width: var(--target);
+  height: var(--target);
+  border-radius: var(--r-2);
+  background: var(--c-cream);
+  transition:
+    background 200ms var(--ease),
+    transform 300ms var(--ease);
+}
+
+.chev::before,
+.chev::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 2px;
+  margin: -1px 0 0 -7px;
+  background: var(--c-ink);
+}
+
+.chev::after {
+  transform: rotate(90deg);
+}
+
+.details[open] .chev {
+  transform: rotate(45deg);
+}
+
+.body {
+  padding-block: var(--s-4) var(--s-5);
+}
+
+:global(:root[data-motion='on']) .details[open] .body {
+  animation: open 500ms var(--ease) both;
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}

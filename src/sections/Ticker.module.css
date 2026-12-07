@@ -1,0 +1,74 @@
+.ticker {
+  display: flex;
+  align-items: stretch;
+  border-top: var(--hairline);
+  border-bottom: var(--hairline);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--t-small);
+  letter-spacing: 0.04em;
+}
+
+.label {
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--s-3) 0 var(--gutter);
+  border-right: var(--hairline);
+  color: var(--c-lamp);
+}
+
+.window {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+}
+
+:global(:root[data-motion='on']) .track {
+  animation: roll 70s linear infinite;
+}
+
+.ticker:hover .track,
+.ticker:focus-within .track {
+  animation-play-state: paused;
+}
+
+@keyframes roll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.list {
+  display: flex;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 3.25rem;
+  padding: 0 var(--s-4);
+  white-space: nowrap;
+  border-right: var(--hairline);
+}
+
+.flag {
+  padding: 0.2em 0.6em 0.15em;
+  border-radius: var(--r-2);
+  color: var(--c-ink);
+  font-size: 0.75em;
+  text-transform: uppercase;
+}
+
+.flag[data-ink='cream'] { background: var(--c-cream); }
+.flag[data-ink='lamp'] { background: var(--c-lamp); }
+.flag[data-ink='screen'] { background: var(--c-screen); }
+
+.price {
+  font-weight: 500;
+}

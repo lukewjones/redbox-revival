@@ -1,0 +1,87 @@
+.head {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.sheets {
+  display: grid;
+  gap: var(--s-6) var(--s-5);
+  margin-top: var(--s-6);
+}
+
+.card {
+  display: grid;
+  gap: var(--s-2);
+  align-content: start;
+}
+
+.sheet {
+  margin-bottom: var(--s-2);
+  transition: transform 400ms var(--ease);
+}
+
+.sheet svg {
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-1);
+  /* The hairline, so a night-ink poster still has an edge on a night page. */
+  box-shadow: 0 0 0 1px var(--hairline-color);
+}
+
+/* Under the pointer, a poster lifts off the wall a little. */
+@media (hover: hover) {
+  .item:hover .sheet {
+    transform: translateY(-10px) rotate(-1deg);
+  }
+
+  .item:nth-child(2):hover .sheet {
+    transform: translateY(-10px) rotate(1deg);
+  }
+}
+
+.flag {
+  justify-self: start;
+  padding: 0.3em 0.75em 0.25em;
+  border-radius: var(--r-2);
+  color: var(--c-ink);
+}
+
+.flag[data-ink='cream'] { background: var(--c-cream); }
+.flag[data-ink='lamp'] { background: var(--c-lamp); }
+.flag[data-ink='screen'] { background: var(--c-screen); }
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  margin-top: var(--s-6);
+  padding: 0 var(--s-4);
+  border-radius: var(--r-2);
+  background: var(--c-cream);
+  color: var(--c-ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background 200ms var(--ease),
+    transform 150ms var(--ease);
+}
+
+.cta::after {
+  content: '→';
+  margin-left: var(--s-2);
+  transition: transform 200ms var(--ease);
+}
+
+.cta:hover {
+  background: var(--c-lamp);
+}
+
+.cta:hover::after {
+  transform: translateX(4px);
+}
+
+@media (min-width: 720px) {
+  .sheets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

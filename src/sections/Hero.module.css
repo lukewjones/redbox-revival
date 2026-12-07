@@ -1,0 +1,109 @@
+/*
+ * One screen: the words at the top, the lot filling whatever is left, the
+ * ticker as its curb. The scene is anchored to the ground and crops sky
+ * first, so the store, the machine and the lights are always in view.
+ */
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: calc(100svh - 4rem);
+  padding-top: var(--s-6);
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--s-4);
+}
+
+/* The same display size as everywhere else, but never so tall that the
+   scene underneath can't fit on the same screen. */
+.line {
+  max-width: 11ch;
+  font-size: min(var(--t-display), 13svh);
+}
+
+/* Wide enough for each half on its own line: say it in two breaths. */
+@media (min-width: 760px) {
+  .line {
+    max-width: none;
+  }
+
+  .half {
+    white-space: nowrap;
+  }
+}
+
+/* Grows into the space under the words; never taller than the drawing
+   itself (1600 × 760), so on tall screens nothing is cropped from the sides. */
+.art {
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 40svh;
+  max-height: calc(100vw * 760 / 1600);
+  margin-top: var(--s-3);
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-top: var(--s-5);
+  }
+
+  .art {
+    min-height: 44svh;
+    max-height: none;
+  }
+}
+
+/* ---- Arrival: once, on load, only when motion is welcome ------------- */
+
+:global(:root[data-motion='on']) .kicker,
+:global(:root[data-motion='on']) .half,
+:global(:root[data-motion='on']) .sub {
+  display: inline-block;
+  animation: rise 1s var(--ease) both;
+}
+
+:global(:root[data-motion='on']) .kicker {
+  display: block;
+}
+
+:global(:root[data-motion='on']) .sub {
+  display: block;
+  animation-delay: 650ms;
+}
+
+:global(:root[data-motion='on']) .half:first-child {
+  animation-delay: 120ms;
+}
+
+:global(:root[data-motion='on']) em.half {
+  animation-delay: 360ms;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em);
+  }
+}
+
+/* The lot's lights come on like sodium lamps: a stutter, then steady. */
+:global(:root[data-motion='on']) .art :global(.lamp-flicker) {
+  animation: warm 1.4s steps(1) 0.9s both;
+}
+
+:global(:root[data-motion='on']) .art :global(.lamp-late) {
+  animation-delay: 1.5s;
+}
+
+@keyframes warm {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  18% { opacity: 0.1; }
+  30% { opacity: 1; }
+  38% { opacity: 0.3; }
+  52%, 100% { opacity: 1; }
+}

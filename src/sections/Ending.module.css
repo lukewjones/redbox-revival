@@ -1,0 +1,114 @@
+.ending {
+  border-top: var(--hairline);
+}
+
+.grid {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.sub {
+  margin-top: var(--s-4);
+}
+
+.form {
+  display: grid;
+  gap: var(--s-3);
+  align-content: end;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  min-height: var(--target);
+  padding: 0 var(--s-3);
+  border: var(--hairline);
+  border-color: color-mix(in srgb, var(--c-cream) 50%, transparent);
+  border-radius: var(--r-1);
+  background: transparent;
+}
+
+.input::placeholder {
+  color: var(--quiet);
+}
+
+.button {
+  flex: 0 0 auto;
+  min-height: var(--target);
+  padding: 0 var(--s-4);
+  border: 0;
+  border-radius: var(--r-1);
+  background: var(--c-cream);
+  color: var(--c-ink);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 200ms var(--ease),
+    transform 150ms var(--ease);
+}
+
+.button:hover {
+  background: var(--c-lamp);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.status {
+  min-height: 1.3em;
+  color: var(--c-lamp);
+}
+
+:global(:root[data-motion='on']) .form[data-sent='yes'] .status {
+  animation: pop 500ms var(--ease) both;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
+}
+
+/* The billboard is printed on the same ink as the footer, so it sits in it
+   edge to edge, the last thing you see on the way out. */
+.footer {
+  border-top: var(--hairline);
+  padding-bottom: var(--s-5);
+}
+
+.billboard {
+  width: 100%;
+  max-width: 96rem;
+  height: auto;
+  margin-inline: auto;
+  margin-bottom: var(--s-4);
+}
+
+.footGrid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+@media (min-width: 960px) {
+  .grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+  }
+}
+
+@media (max-width: 520px) {
+  .button {
+    flex: 1 1 100%;
+  }
+}

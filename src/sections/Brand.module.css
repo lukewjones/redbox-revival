@@ -1,0 +1,55 @@
+.bar {
+  position: relative;
+  border-bottom: var(--hairline);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+  min-height: 4rem;
+  padding-block: var(--s-2);
+}
+
+.wordmark {
+  display: inline-block;
+  padding: 0.2em 0.42em 0.16em;
+  border-radius: var(--r-1);
+  background: var(--c-red);
+  color: var(--c-cream);
+  font-family: var(--font-display), 'Arial Narrow', sans-serif;
+  font-stretch: var(--stretch-display);
+  font-weight: 800;
+  font-size: var(--t-lead);
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.large {
+  font-size: var(--t-h2);
+}
+
+.nav {
+  display: flex;
+  gap: var(--s-1);
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  padding: 0 var(--s-2);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--t-small);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--quiet);
+  transition: color 200ms var(--ease);
+}
+
+.nav a:hover {
+  color: var(--c-cream);
+}

@@ -1,0 +1,381 @@
+/* ==================================================================
+   Tokens. Reach for these before reaching for a new value.
+   ================================================================== */
+
+:root {
+  /* Seven inks. Red belongs to the brand: the machine, the wordmark, the
+     case, the wrap. It never sets text and never decorates layout. */
+  --c-ink: #10142b;
+  --c-dusk: #262d57;
+  --c-paper: #ebe0c7;
+  --c-cream: #f7f0e1;
+  --c-red: #d2252d;
+  --c-lamp: #f2c14e;
+  --c-screen: #87cfc5;
+
+  /* One type scale. */
+  --t-small: 0.8125rem;
+  --t-body: 1.125rem;
+  --t-lead: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --t-h3: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --t-h2: clamp(2.5rem, 1.5rem + 4vw, 4.75rem);
+  --t-display: clamp(3.4rem, 1.4rem + 8.6vw, 9.5rem);
+
+  --lh-tight: 0.9;
+  --lh-snug: 1.15;
+  --lh-body: 1.55;
+  --track-mono: 0.08em;
+  --stretch-display: 68%;
+
+  /* Spacing, on one step. */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 1rem;
+  --s-4: 1.5rem;
+  --s-5: 2.5rem;
+  --s-6: 4rem;
+  --s-7: 6rem;
+  --s-8: 9rem;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --measure: 34rem;
+  --wide: 78rem;
+
+  /* Two radii. */
+  --r-1: 3px;
+  --r-2: 999px;
+
+  /* One hairline. Its colour follows the surface, so the token is
+     (re)declared on each surface below: a custom property resolves its
+     var() where it is declared, not where it is used. */
+  --hairline-color: color-mix(in srgb, var(--c-cream) 24%, transparent);
+  --hairline: 1px solid var(--hairline-color);
+
+  /* Touch. */
+  --target: 44px;
+
+  /* Motion. Slow in, settled out. */
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --dur-arrive: 900ms;
+  --dur-beat: 1000ms;
+  --beat-run: 95svh;
+
+  color-scheme: dark light;
+}
+
+/* ==================================================================
+   Two surfaces. Every section is one or the other.
+   ================================================================== */
+
+.night {
+  --bg: var(--c-ink);
+  --fg: var(--c-cream);
+  --quiet: color-mix(in srgb, var(--c-cream) 70%, var(--c-ink));
+  --hairline-color: color-mix(in srgb, var(--c-cream) 24%, transparent);
+  --hairline: 1px solid var(--hairline-color);
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.paper {
+  --bg: var(--c-paper);
+  --fg: var(--c-ink);
+  --quiet: color-mix(in srgb, var(--c-ink) 72%, var(--c-paper));
+  --hairline-color: color-mix(in srgb, var(--c-ink) 22%, transparent);
+  --hairline: 1px solid var(--hairline-color);
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* ==================================================================
+   Base
+   ================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: var(--s-4);
+}
+
+:root[data-motion='on'] {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--c-ink);
+  color: var(--c-cream);
+  font-family: var(--font-body), Georgia, serif;
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--c-lamp);
+  color: var(--c-ink);
+}
+
+/* ==================================================================
+   Type. One display, one body, one mono.
+   ================================================================== */
+
+.display,
+.h2,
+.h3 {
+  /* Own stacking context, so the emphasis block can sit under the line above. */
+  isolation: isolate;
+  font-family: var(--font-display), 'Arial Narrow', sans-serif;
+  font-stretch: var(--stretch-display);
+  font-weight: 800;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.display {
+  font-size: var(--t-display);
+  line-height: var(--lh-tight);
+}
+
+.h2 {
+  font-size: var(--t-h2);
+  line-height: var(--lh-tight);
+}
+
+.h3 {
+  font-size: var(--t-h3);
+  line-height: var(--lh-snug);
+  font-stretch: 78%;
+  font-weight: 700;
+}
+
+.lead {
+  font-size: var(--t-lead);
+  line-height: 1.4;
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+.body {
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+.body + .body {
+  margin-top: var(--s-3);
+}
+
+/* Labels, figures, the machine's own voice. */
+.mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--t-small);
+  font-weight: 500;
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.quiet {
+  color: var(--quiet);
+}
+
+/* The one way to show emphasis: printed under the lamp. */
+em,
+.em {
+  font-style: normal;
+  background: var(--c-lamp);
+  color: var(--c-ink);
+  padding-inline: 0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* In tight display type the block would cover descenders on the line above;
+   tuck it beneath them. */
+:is(.display, .h2, .h3) em {
+  position: relative;
+  z-index: -1;
+}
+
+/* The one way to separate things. */
+.rule {
+  border: 0;
+  border-top: var(--hairline);
+  margin: 0;
+}
+
+/* ==================================================================
+   Layout
+   ================================================================== */
+
+.wrap {
+  width: 100%;
+  max-width: var(--wide);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--s-8);
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding-block: var(--s-7);
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 10;
+  top: var(--s-2);
+  left: var(--s-2);
+  min-height: var(--target);
+  display: inline-flex;
+  align-items: center;
+  padding-inline: var(--s-3);
+  background: var(--c-cream);
+  color: var(--c-ink);
+  border-radius: var(--r-1);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* ==================================================================
+   Arrival. Once, then still. Only when motion is welcome.
+   ================================================================== */
+
+[data-reveal] {
+  transition:
+    opacity var(--dur-arrive) var(--ease),
+    transform var(--dur-arrive) var(--ease);
+}
+
+:root[data-motion='on'] [data-reveal]:not([data-shown]) {
+  opacity: 0;
+  transform: translateY(1.5rem);
+}
+
+:root[data-motion='off'] [data-reveal] {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ==================================================================
+   Drawing inks. The palette above, reachable from SVG.
+   ================================================================== */
+
+.f-ink { fill: var(--c-ink); }
+.f-dusk { fill: var(--c-dusk); }
+.f-paper { fill: var(--c-paper); }
+.f-cream { fill: var(--c-cream); }
+.f-red { fill: var(--c-red); }
+.f-lamp { fill: var(--c-lamp); }
+.f-screen { fill: var(--c-screen); }
+
+.s-ink { stroke: var(--c-ink); }
+.s-dusk { stroke: var(--c-dusk); }
+.s-paper { stroke: var(--c-paper); }
+.s-cream { stroke: var(--c-cream); }
+.s-red { stroke: var(--c-red); }
+.s-lamp { stroke: var(--c-lamp); }
+.s-screen { stroke: var(--c-screen); }
+
+.art-display {
+  font-family: var(--font-display), 'Arial Narrow', sans-serif;
+  font-stretch: var(--stretch-display);
+  font-weight: 800;
+}
+
+.art-mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.art-body {
+  font-family: var(--font-body), Georgia, serif;
+}
+
+.art-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}

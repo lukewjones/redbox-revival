@@ -1,0 +1,159 @@
+.bench {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.inputs {
+  display: grid;
+  gap: var(--s-5);
+  align-content: start;
+}
+
+.field {
+  display: grid;
+  gap: var(--s-2);
+  padding-top: var(--s-3);
+  border-top: var(--hairline);
+}
+
+.labelRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-3);
+}
+
+.label {
+  max-width: 22rem;
+}
+
+.value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The slider: a hairline track, a filled run in ink, a thumb you can hit. */
+.range {
+  --track: 4px;
+  --thumb: 28px;
+  width: 100%;
+  height: var(--target);
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: var(--track);
+  border-radius: var(--r-2);
+  background: linear-gradient(to right, var(--fg) var(--fill), var(--hairline-color) var(--fill));
+}
+
+.range::-moz-range-track {
+  height: var(--track);
+  border-radius: var(--r-2);
+  background: var(--hairline-color);
+}
+
+.range::-moz-range-progress {
+  height: var(--track);
+  border-radius: var(--r-2);
+  background: var(--fg);
+}
+
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc((var(--track) - var(--thumb)) / 2);
+  border: 2px solid var(--fg);
+  border-radius: var(--r-2);
+  background: var(--bg);
+}
+
+.range::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 2px solid var(--fg);
+  border-radius: var(--r-2);
+  background: var(--bg);
+}
+
+.range:focus-visible {
+  outline: none;
+}
+
+.range:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+.range:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+.result {
+  display: grid;
+  gap: var(--s-4);
+  align-content: start;
+}
+
+.bars {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.barRow {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.barCell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.5rem;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.track {
+  display: block;
+  height: 2.75rem;
+  border-bottom: var(--hairline);
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  transform: scaleX(var(--w));
+  transform-origin: 0 50%;
+  transition: transform 500ms var(--ease);
+}
+
+.bar[data-kind='subs'] {
+  background: var(--c-dusk);
+}
+
+.bar[data-kind='rent'] {
+  background: var(--c-lamp);
+  box-shadow: inset 0 0 0 1px var(--fg);
+}
+
+.sum {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 960px) {
+  .bench {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s-7);
+  }
+}
+
+/* Whichever way it comes out, it is said at the same size. */
+.verdict {
+  max-width: 22ch;
+}

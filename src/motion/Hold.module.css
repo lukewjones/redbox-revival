@@ -1,0 +1,68 @@
+/*
+ * Pinning is decided once, in <head>, and written to :root[data-pin].
+ * Off: an ordinary section. On: a tall runway with a sticky stage.
+ */
+.hold {
+  position: relative;
+}
+
+.stage {
+  position: relative;
+}
+
+.meter {
+  display: none;
+}
+
+:global(:root[data-pin='on']) .hold {
+  height: calc(100svh + var(--beats) * var(--beat-run));
+}
+
+:global(:root[data-pin='on']) .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+:global(:root[data-pin='on']) .meter {
+  position: absolute;
+  z-index: 3;
+  /* Lines up with the .wrap column above it. */
+  --edge: max(var(--gutter), calc((100% - var(--wide)) / 2 + var(--gutter)));
+  inset: auto var(--edge) var(--s-4) var(--edge);
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin: 0;
+  font: var(--t-small) / 1 var(--font-mono);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+}
+
+.notice {
+  white-space: nowrap;
+}
+
+.track {
+  flex: 1;
+  height: 1px;
+  background: var(--hairline-color);
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.skip {
+  min-height: var(--target);
+  display: inline-flex;
+  align-items: center;
+  padding-inline: var(--s-2);
+  color: inherit;
+}

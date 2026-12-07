@@ -1,0 +1,228 @@
+/*
+ * Flow (default): the four beats, then the grid, bars and total, all visible.
+ * Pinned: one beat at a time on the left; on the right the squares fill as
+ * "paid", go dark where unwatched, give way to the bars, then to the total.
+ */
+.layout {
+  display: grid;
+  gap: var(--s-6);
+  padding-block: var(--s-8);
+}
+
+.copy {
+  display: grid;
+  gap: var(--s-4);
+  align-content: start;
+}
+
+.beats {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.beat {
+  display: grid;
+  gap: var(--s-2);
+  padding-top: var(--s-3);
+  border-top: var(--hairline);
+}
+
+.visual {
+  display: grid;
+  gap: var(--s-6);
+  align-content: center;
+}
+
+.panel {
+  display: grid;
+  gap: var(--s-4);
+}
+
+/* ---- Squares ---------------------------------------------------------- */
+
+.year {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.year th {
+  width: 1.5rem;
+  padding-right: var(--s-2);
+  text-align: left;
+  font-weight: inherit;
+}
+
+.year td {
+  padding: 0.2rem;
+}
+
+.cell,
+.key {
+  display: block;
+  aspect-ratio: 1;
+  border: 1.5px solid var(--c-ink);
+  border-radius: var(--r-1);
+  background: transparent;
+  transition:
+    background 350ms var(--ease),
+    opacity 350ms var(--ease),
+    transform 350ms var(--ease);
+  transition-delay: calc(var(--i, 0) * 12ms);
+}
+
+.cell[data-used='yes'],
+.key[data-used='yes'] {
+  background: var(--c-lamp);
+}
+
+.cell[data-used='no'] {
+  opacity: 0.35;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.key {
+  display: inline-block;
+  width: 1rem;
+  margin-left: var(--s-2);
+}
+
+.key:first-child {
+  margin-left: 0;
+}
+
+/* ---- Bars ------------------------------------------------------------- */
+
+.row {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.cellRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.5rem;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.track {
+  display: block;
+  height: 3.5rem;
+  border-bottom: var(--hairline);
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  transform: scaleX(var(--w));
+  transform-origin: 0 50%;
+  transition: transform 900ms var(--ease);
+}
+
+.bar[data-kind='subs'] {
+  background: var(--c-ink);
+}
+
+.bar[data-kind='rent'] {
+  background: var(--c-lamp);
+  box-shadow: inset 0 0 0 1.5px var(--c-ink);
+  transition-delay: 250ms;
+}
+
+.sum {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- What you keep ---------------------------------------------------- */
+
+.big {
+  line-height: 1;
+}
+
+.people {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-3);
+  border-top: var(--hairline);
+}
+
+.people li {
+  display: grid;
+  gap: var(--s-1);
+  padding-top: var(--s-3);
+}
+
+@media (min-width: 880px) {
+  .layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: start;
+  }
+}
+
+/* ---- Pinned ------------------------------------------------------------ */
+
+:global(:root[data-pin='on']) .layout {
+  height: 100%;
+  align-items: center;
+  padding-block: var(--s-6) var(--s-7);
+}
+
+:global(:root[data-pin='on']) .beats,
+:global(:root[data-pin='on']) .visual {
+  gap: 0;
+}
+
+:global(:root[data-pin='on']) .beat,
+:global(:root[data-pin='on']) .panel {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(1rem);
+  transition:
+    opacity var(--dur-beat) var(--ease),
+    transform var(--dur-beat) var(--ease);
+}
+
+:global(:root[data-pin='on']) .beat {
+  border-top: 0;
+}
+
+.hold[data-beat='0'] .beat:nth-child(1),
+.hold[data-beat='1'] .beat:nth-child(2),
+.hold[data-beat='2'] .beat:nth-child(3),
+.hold[data-beat='3'] .beat:nth-child(4),
+.hold[data-beat='0'] .grid,
+.hold[data-beat='1'] .grid,
+.hold[data-beat='2'] .bars,
+.hold[data-beat='3'] .keep {
+  opacity: 1;
+  transform: none;
+}
+
+/* Beat one: every square is a month paid for. */
+:global(:root[data-pin='on']) .hold[data-beat='0'] .cell {
+  opacity: 1;
+  background: var(--c-ink);
+}
+
+/* Bars grow only once their beat arrives. */
+:global(:root[data-pin='on']) .hold:not([data-beat='2']):not([data-beat='3']) .bar {
+  transform: scaleX(0);
+}
+
+/* The total lands with a little weight. */
+:global(:root[data-pin='on']) .big {
+  transform: scale(0.85);
+  transform-origin: 0 100%;
+  transition: transform 700ms var(--ease) 150ms;
+}
+
+.hold[data-beat='3'] .big {
+  transform: none;
+}
