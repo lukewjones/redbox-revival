@@ -1,6 +1,6 @@
 import { PosterArt } from '@/art/Poster';
 import { LADDER, LADDER_FILM, TIERS, titleBySlug } from '@/content/data';
-import type { Rung } from '@/content/types';
+import type { Rung, TierInk } from '@/content/types';
 import { price, ZERO } from '@/lib/money';
 import { Hold } from '@/motion/Hold';
 import styles from './Ladder.module.css';
@@ -8,7 +8,7 @@ import styles from './Ladder.module.css';
 type RungView = {
   readonly age: string;
   readonly flag: string;
-  readonly ink: 'cream' | 'lamp' | 'screen' | 'none';
+  readonly ink: TierInk | 'none';
   readonly price: string;
   readonly terms: string;
   readonly line: string;
@@ -24,7 +24,7 @@ function view(r: Rung): RungView {
     flag: t.flag,
     ink: t.ink,
     price: price(t.price),
-    terms: t.adSupported ? 'With ads' : t.window,
+    terms: t.window,
     line: t.line,
   };
 }
@@ -36,7 +36,7 @@ export function Ladder() {
   return (
     <Hold
       id="prices"
-      beats={4}
+      beats={5}
       after="math"
       label="prices"
       labelledBy="prices-title"

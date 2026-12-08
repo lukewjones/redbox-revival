@@ -19,7 +19,7 @@ export function dollars(whole: number): Cents {
   return cents(Math.round(whole * 100));
 }
 
-/** $4.79 */
+/** $4.99 */
 export function price(c: Cents): string {
   return `$${(c / 100).toFixed(2)}`;
 }

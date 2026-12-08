@@ -1,14 +1,14 @@
 import type { ArtInk } from '@/art/palette';
-import type { Cents, Habits, ZeroCents } from '@/lib/money';
+import type { Cents, Habits } from '@/lib/money';
 
 /* ------------------------------------------------------------------ */
 /* Price tiers                                                         */
 /* A tier has exactly one flag and one ink, fixed by its id. You can't */
-/* build a free tier with a price, or a new-release tier in cream.     */
+/* build a new-release tier in cream. Every tier is paid, per movie.   */
 /* ------------------------------------------------------------------ */
 
-export type TierId = 'opening' | 'new' | 'free';
-export type TierInk = Extract<ArtInk, 'cream' | 'lamp' | 'screen'>;
+export type TierId = 'opening' | 'premium' | 'new' | 'older';
+export type TierInk = Extract<ArtInk, 'cream' | 'lamp' | 'screen' | 'paper'>;
 
 type TierShape<Id extends TierId, Flag extends string, I extends TierInk> = {
   readonly id: Id;
@@ -22,9 +22,10 @@ type TierShape<Id extends TierId, Flag extends string, I extends TierInk> = {
 };
 
 export type Tier =
-  | (TierShape<'opening', 'Opening night', 'cream'> & { readonly price: Cents; readonly adSupported: false })
-  | (TierShape<'new', 'New', 'lamp'> & { readonly price: Cents; readonly adSupported: false })
-  | (TierShape<'free', 'Free', 'screen'> & { readonly price: ZeroCents; readonly adSupported: true });
+  | (TierShape<'opening', 'Opening night', 'cream'> & { readonly price: Cents })
+  | (TierShape<'premium', 'Premium', 'lamp'> & { readonly price: Cents })
+  | (TierShape<'new', 'New', 'screen'> & { readonly price: Cents })
+  | (TierShape<'older', 'Older', 'paper'> & { readonly price: Cents });
 
 /** Every tier present exactly once, each under its own id. */
 export type Tiers = { readonly [K in TierId]: Extract<Tier, { readonly id: K }> };

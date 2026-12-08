@@ -106,6 +106,7 @@
 .flag[data-ink='cream'] { background: var(--c-cream); }
 .flag[data-ink='lamp'] { background: var(--c-lamp); }
 .flag[data-ink='screen'] { background: var(--c-screen); }
+.flag[data-ink='paper'] { background: var(--c-paper); }
 
 .name {
   grid-area: name;

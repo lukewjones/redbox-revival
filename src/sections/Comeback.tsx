@@ -38,7 +38,7 @@ type Beat = {
 const BEATS: readonly Beat[] = [
   { kicker: 'Remember these?', heading: 'The return that’s been overdue for two years.', body: 'But there’s no late fee.' },
   { heading: 'It’s back on.', body: 'By the door of the store you were going to anyway. Tap a film on the screen.' },
-  { kicker: 'Three ways in', heading: 'Or on your TV.', body: 'Open the app. Older movies are free, with a few ads.', pinnedOnly: true },
+  { kicker: 'Three ways in', heading: 'Or on your TV.', body: 'Open the app. Older movies are $2.99 each.', pinnedOnly: true },
   { heading: 'Or anywhere at home.', body: 'Rent a new one once, on any screen. No subscription.', pinnedOnly: true },
 ];
 
@@ -49,7 +49,7 @@ function asFilm(t: Title): ScreenFilm {
     slug: t.slug,
     name: t.name,
     tier: t.tier,
-    price: tier.adSupported ? 'Free' : price(tier.price),
+    price: price(tier.price),
     ink: tier.ink,
     flag: tier.flag,
     meta: `${t.year} · ${t.genre} · ${hours}h ${t.minutes % 60}m`,

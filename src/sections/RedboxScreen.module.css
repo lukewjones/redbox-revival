@@ -202,6 +202,7 @@
 .chip[data-ink='cream'] { background: var(--c-cream); }
 .chip[data-ink='lamp'] { background: var(--c-lamp); }
 .chip[data-ink='screen'] { background: var(--c-screen); }
+.chip[data-ink='paper'] { background: var(--c-paper); }
 
 /* ---- Wide: the TV -------------------------------------------------------- */
 

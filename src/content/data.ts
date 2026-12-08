@@ -2,7 +2,7 @@
  * Everything invented lives here. Titles, prices, people, campaign.
  * The page renders from this module and adds no facts of its own.
  */
-import { cents, dollars, ZERO, type Habits } from '@/lib/money';
+import { cents, dollars, type Habits } from '@/lib/money';
 import type { Lineup, Offer, Persona, Rung, Service, SnackDeal, Tiers, Title } from './types';
 
 export const LINE = {
@@ -20,30 +20,36 @@ export const TIERS = {
     flag: 'Opening night',
     ink: 'cream',
     price: cents(1999),
-    adSupported: false,
     when: 'Opening night',
     window: '48 hours',
     line: 'Same night as theaters.',
   },
+  premium: {
+    id: 'premium',
+    flag: 'Premium',
+    ink: 'lamp',
+    price: cents(799),
+    when: 'While it’s in theaters',
+    window: '48 hours',
+    line: 'The big new releases, early.',
+  },
   new: {
     id: 'new',
     flag: 'New',
-    ink: 'lamp',
-    price: cents(479),
-    adSupported: false,
-    when: 'While it’s in theaters',
+    ink: 'screen',
+    price: cents(499),
+    when: 'After theaters',
     window: '48 hours',
     line: 'One flat price for every new film.',
   },
-  free: {
-    id: 'free',
-    flag: 'Free',
-    ink: 'screen',
-    price: ZERO,
-    adSupported: true,
-    when: 'After theaters',
-    window: 'No limit',
-    line: 'Free, with a few ads.',
+  older: {
+    id: 'older',
+    flag: 'Older',
+    ink: 'paper',
+    price: cents(299),
+    when: 'A year on',
+    window: '48 hours',
+    line: 'Older films, one low price.',
   },
 } as const satisfies Tiers;
 
@@ -78,7 +84,7 @@ export const TITLES = [
     year: 2026,
     minutes: 111,
     genre: 'Thriller',
-    tier: 'new',
+    tier: 'premium',
     logline: 'A night stocker finds an aisle that was not there yesterday.',
     poster: { motif: 'aisle', ground: 'cream', figure: 'ink', accent: 'lamp' },
   },
@@ -88,7 +94,7 @@ export const TITLES = [
     year: 2026,
     minutes: 92,
     genre: 'Horror',
-    tier: 'new',
+    tier: 'premium',
     logline: 'The porch light stays on. Something keeps coming to it.',
     poster: { motif: 'moth', ground: 'ink', figure: 'cream', accent: 'lamp' },
   },
@@ -128,7 +134,7 @@ export const TITLES = [
     year: 2025,
     minutes: 109,
     genre: 'Drama',
-    tier: 'free',
+    tier: 'older',
     logline: 'A harbor town waits out one more bad season.',
     poster: { motif: 'moon', ground: 'dusk', figure: 'cream', accent: 'screen' },
   },
@@ -138,7 +144,7 @@ export const TITLES = [
     year: 2024,
     minutes: 95,
     genre: 'Comedy',
-    tier: 'free',
+    tier: 'older',
     logline: 'Opening night. Two people are sick. One person is ready. Nearly.',
     poster: { motif: 'curtain', ground: 'cream', figure: 'dusk', accent: 'lamp' },
   },
@@ -148,7 +154,7 @@ export const TITLES = [
     year: 2024,
     minutes: 106,
     genre: 'Comedy',
-    tier: 'free',
+    tier: 'older',
     logline: 'A father, a daughter and a station wagon that will not go above fifty.',
     poster: { motif: 'road', ground: 'lamp', figure: 'ink', accent: 'cream' },
   },
@@ -158,7 +164,7 @@ export const TITLES = [
     year: 2023,
     minutes: 90,
     genre: 'Family',
-    tier: 'free',
+    tier: 'older',
     logline: 'A block party, a power cut and the longest night of the summer.',
     poster: { motif: 'lantern', ground: 'ink', figure: 'lamp', accent: 'cream' },
   },
@@ -168,7 +174,7 @@ export const TITLES = [
     year: 2023,
     minutes: 88,
     genre: 'Family',
-    tier: 'free',
+    tier: 'older',
     logline: 'School is closed for the fourth day running. The kids are losing.',
     poster: { motif: 'snow', ground: 'screen', figure: 'cream', accent: 'ink' },
   },
@@ -182,13 +188,14 @@ export function titleBySlug(slug: TitleSlug): Title {
   return found;
 }
 
-/** The film the ladder follows from opening night to free. */
+/** The film the ladder follows from opening night to older. */
 export const LADDER_FILM: TitleSlug = 'kettle-lake';
 
 export const LADDER = [
   { kind: 'tier', tier: 'opening', age: 'Day one' },
-  { kind: 'tier', tier: 'new', age: 'Weeks later' },
-  { kind: 'tier', tier: 'free', age: 'Months later' },
+  { kind: 'tier', tier: 'premium', age: 'Weeks later' },
+  { kind: 'tier', tier: 'new', age: 'Months later' },
+  { kind: 'tier', tier: 'older', age: 'A year later' },
   { kind: 'nothing', age: 'Nights off', flag: 'Nothing', line: 'Watch nothing, pay nothing.' },
 ] as const satisfies readonly Rung[];
 
@@ -226,7 +233,7 @@ export const PERSONAS = [
   {
     id: 'students',
     label: 'College students',
-    line: 'Free movies, plus the one everyone’s talking about.',
+    line: 'Cheap older movies, plus the one everyone’s talking about.',
     habits: { monthlyStreaming: dollars(38), newFilmsPerMonth: 2, openingNightsPerYear: 2 },
   },
   {

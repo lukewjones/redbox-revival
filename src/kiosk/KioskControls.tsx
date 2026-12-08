@@ -58,7 +58,6 @@ const GEOMETRY: CSSVars = {
 };
 
 function dueBack(t: ScreenTitle): string {
-  if (t.tier === 'free') return 'No due date';
   const due = new Date(Date.now() + 48 * 60 * 60 * 1000);
   const day = due.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
   return `Due back ${day}, 9 PM`;

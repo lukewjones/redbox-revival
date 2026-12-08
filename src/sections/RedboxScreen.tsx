@@ -71,8 +71,8 @@ export function RedboxScreen({ films, first }: { films: readonly ScreenFilm[]; f
   const feature = films.find((f) => f.slug === slug) ?? films[0];
   if (!feature) return null;
 
-  const fresh = films.filter((f) => f.tier !== 'free');
-  const free = films.filter((f) => f.tier === 'free');
+  const fresh = films.filter((f) => f.tier !== 'older');
+  const older = films.filter((f) => f.tier === 'older');
 
   return (
     <div className={styles.ui}>
@@ -80,7 +80,7 @@ export function RedboxScreen({ films, first }: { films: readonly ScreenFilm[]; f
         <span className={styles.mark}>redbox</span>
         <span className={styles.tabs}>
           <span className={styles.tabOn}>Home</span>
-          <span>Free</span>
+          <span>Older</span>
           <span>New</span>
         </span>
         <span className={styles.avatar} />
@@ -95,14 +95,14 @@ export function RedboxScreen({ films, first }: { films: readonly ScreenFilm[]; f
           <span className={styles.title}>{feature.name}</span>
           <span className={styles.meta}>{feature.meta}</span>
           <span className={styles.buttons}>
-            <span className={styles.rent}>{feature.tier === 'free' ? '▶ Watch free' : `Rent ${feature.price}`}</span>
+            <span className={styles.rent}>{`Rent ${feature.price}`}</span>
             <span className={styles.ghost}>▶ Trailer</span>
           </span>
         </div>
       </div>
 
       <Rail title="New this week" films={fresh} current={feature.slug} onPick={setSlug} />
-      <Rail title="Free with ads" films={free} current={feature.slug} onPick={setSlug} />
+      <Rail title="Older favorites" films={older} current={feature.slug} onPick={setSlug} />
     </div>
   );
 }
