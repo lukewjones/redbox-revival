@@ -2,31 +2,34 @@ import { KioskArt } from '@/art/Kiosk';
 import { LampRig, MachineBackdrop } from '@/art/Scenes';
 import { KioskControls } from '@/kiosk/KioskControls';
 import { Hold } from '@/motion/Hold';
+import { KIOSK_PLACES } from '@/content/data';
 import { PANELS, screenTitles } from './shared';
 import styles from './Machine.module.css';
 
+const places = KIOSK_PLACES.join(', ').replace(/, ([^,]*)$/, ' and $1');
+
 const BEATS = [
-  { heading: 'Find one.', body: 'By the door of your grocery store.' },
+  { heading: 'Find one in the app.', body: `At ${places}.` },
   { heading: 'Tap a film.', body: 'Every price is on the screen. Try it.' },
   { heading: 'Take the disc.', body: 'It slides right out.' },
-  { heading: 'Pay once.', body: 'No membership. No late fees. Nothing next month.' },
+  { heading: 'Bring it back to any kiosk.', body: 'No membership. No late fees.' },
 ] as const;
 
 export function Machine() {
   return (
     <Hold
-      id="how"
+      id="kiosk"
       beats={4}
-      after="prices"
-      label="how it works"
+      after="snacks"
+      label="the kiosk"
       labelledBy="machine-title"
       className={`night ${styles.hold}`}
     >
       <div className={`wrap ${styles.layout}`}>
         <div className={styles.copy}>
-          <p className="mono quiet">How it works</p>
+          <p className="mono quiet">At the kiosk</p>
           <h2 id="machine-title" className="h2">
-            Four steps. No account.
+            Prefer the machine? <em>It’s still by the door.</em>
           </h2>
           <ol className={styles.beats}>
             {BEATS.map((b, i) => (

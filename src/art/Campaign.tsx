@@ -3,7 +3,7 @@
  * print laid on the paper section around it.
  */
 import { Kiosk, KIOSK } from './Kiosk';
-import { Art, Circle, Ellipse, Halftone, Inset, Label, LampPost, Poly, Rect, Rule, Stars, Wordmark } from './primitives';
+import { Art, Circle, Ellipse, Halftone, Inset, Label, Poly, QrMark, Rect, Rule, Stars, Wordmark } from './primitives';
 import type { PosterSpec } from '@/content/types';
 
 type Panels = readonly [PosterSpec, PosterSpec];
@@ -46,13 +46,14 @@ export function Billboard({ panels, className }: { panels: Panels; className?: s
 }
 
 /**
- * The box itself, in 480 × 480. The lid and the popped kernels carry
- * BOX_PARTS classes so the promo around it can open it.
+ * The box itself, in 480 × 480, with a QR code on the front. BOX.qr is where
+ * the code sits so the promo can scan across it; the popped kernels carry
+ * BOX_PARTS.pop so the promo can throw them once a scan succeeds.
  */
-export const BOX = { view: 480, top: 96, front: { x: 110, w: 220 } } as const;
-export const BOX_PARTS = { lid: 'box-lid', pop: 'box-pop' } as const;
+export const BOX = { view: 480, qr: { x: 188, y: 310, size: 64 } } as const;
+export const BOX_PARTS = { pop: 'box-pop' } as const;
 
-/** Thrown clear of the box mouth, so the rising ticket never hides them. */
+/** Thrown clear of the box, either side. */
 const KERNELS: ReadonlyArray<readonly [number, number, number]> = [
   [92, 66, 15],
   [66, 34, 12],
@@ -62,69 +63,54 @@ const KERNELS: ReadonlyArray<readonly [number, number, number]> = [
   [342, 14, 10],
 ];
 
+const WINDOW_KERNELS: ReadonlyArray<readonly [number, number, number]> = [
+  [180, 226, 14],
+  [204, 216, 16],
+  [230, 222, 15],
+  [256, 228, 13],
+  [192, 244, 13],
+  [222, 244, 15],
+  [250, 248, 12],
+];
+
 export function PopcornBox({ partner, line, className }: { partner: string; line: string; className?: string }) {
+  const q = BOX.qr;
   return (
     <Art viewBox={`0 0 ${BOX.view} ${BOX.view}`} className={className}>
       <Rect x={0} y={0} w={480} h={480} ink="ink" />
       <Ellipse cx={240} cy={438} rx={170} ry={16} ink="dusk" />
-      {/* Kernels that pop when the lid comes off */}
+      {/* Kernels that pop when the code scans */}
       <g className={BOX_PARTS.pop}>
         {KERNELS.map(([cx, cy, r], i) => (
           <Circle key={i} cx={cx} cy={cy} r={r} ink={i % 3 === 0 ? 'lamp' : 'cream'} />
         ))}
       </g>
-      {/* Side face */}
+      {/* Side face and lid */}
       <Poly ink="dusk" points={[[330, 96], [384, 76], [384, 404], [330, 432]]} />
       <Halftone ink="ink">
         <Poly points={[[330, 96], [384, 76], [384, 404], [330, 432]]} />
       </Halftone>
-      {/* Lid */}
-      <g className={BOX_PARTS.lid}>
-        <Poly ink="paper" points={[[110, 96], [330, 96], [384, 76], [164, 76]]} />
-      </g>
+      <Poly ink="paper" points={[[110, 96], [330, 96], [384, 76], [164, 76]]} />
       {/* Front */}
       <Rect x={110} y={96} w={220} h={336} ink="cream" />
       <Rect x={110} y={96} w={220} h={70} ink="red" />
       <Label x={220} y={146} size={40} ink="cream">
         redbox
       </Label>
-      <Label x={220} y={190} size={12} ink="ink" face="mono">
+      <Label x={220} y={186} size={12} ink="ink" face="mono">
         {`× ${partner.toUpperCase()}`}
       </Label>
-      <Rect x={150} y={206} w={140} h={98} r={4} ink="dusk" />
-      {[
-        [178, 236, 16],
-        [204, 226, 18],
-        [232, 232, 17],
-        [258, 240, 15],
-        [190, 258, 15],
-        [222, 256, 18],
-        [252, 262, 14],
-      ].map(([cx, cy, r], i) => (
-        <Circle key={i} cx={cx ?? 0} cy={cy ?? 0} r={r ?? 0} ink={i % 3 === 0 ? 'lamp' : 'cream'} />
+      <Rect x={150} y={198} w={140} h={70} r={4} ink="dusk" />
+      {WINDOW_KERNELS.map(([cx, cy, r], i) => (
+        <Circle key={i} cx={cx} cy={cy} r={r} ink={i % 3 === 0 ? 'lamp' : 'cream'} />
       ))}
-      <Label x={220} y={340} size={24} ink="ink">
+      <Label x={220} y={296} size={22} ink="ink">
         {line}
       </Label>
-      <Rect x={150} y={360} w={140} h={44} ink="ink" />
-      <Label x={220} y={388} size={13} ink="lamp" face="mono">
-        CODE INSIDE
+      <QrMark x={q.x} y={q.y} size={q.size} seed={2024} />
+      <Label x={220} y={398} size={10} ink="ink" face="mono">
+        SCAN FOR A FREE MOVIE
       </Label>
-    </Art>
-  );
-}
-
-export function WrapPlate({ panels, wrap, className }: { panels: Panels; wrap: { left: string; right: string }; className?: string }) {
-  return (
-    <Art viewBox="0 0 640 640" className={className}>
-      <Rect x={0} y={0} w={640} h={640} ink="ink" />
-      <Rect x={0} y={80} w={640} h={460} ink="dusk" />
-      <Rect x={0} y={540} w={640} h={100} ink="ink" />
-      <Rect x={0} y={540} w={640} h={5} ink="cream" />
-      <LampPost x={590} top={40} ground={546} reach={240} arm={-290} />
-      <Inset box={{ x: 90, y: 104, w: 420, h: 448 }} viewBox={KVIEW}>
-        <Kiosk screen="idle" panels={panels} wrap={wrap} />
-      </Inset>
     </Art>
   );
 }

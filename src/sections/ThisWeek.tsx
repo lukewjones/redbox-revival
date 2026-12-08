@@ -34,8 +34,8 @@ export function ThisWeek() {
             );
           })}
         </ul>
-        <a className={styles.cta} href="#how">
-          Tap one at the kiosk
+        <a className={styles.cta} href="#app">
+          Rent it in the app
         </a>
       </div>
     </section>

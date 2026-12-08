@@ -38,7 +38,10 @@
   text-transform: uppercase;
 }
 
-.flag[data-ink='cream'] { background: var(--c-cream); }
+.flag[data-ink='cream'] {
+  background: var(--c-cream);
+  box-shadow: inset 0 0 0 1px var(--c-ink);
+}
 .flag[data-ink='lamp'] { background: var(--c-lamp); }
 .flag[data-ink='screen'] { background: var(--c-screen); }
 .flag[data-ink='none'] {

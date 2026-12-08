@@ -113,9 +113,8 @@ export type Lineup<Slug extends string = string> = {
   readonly titles: readonly [Slug, Slug, Slug];
 };
 
-/** Where to find one. */
-export type FindOne = {
-  readonly heading: string;
+/** A launch offer. */
+export type Offer = {
+  readonly headline: string;
   readonly line: string;
-  readonly sides: { readonly left: string; readonly right: string };
 };

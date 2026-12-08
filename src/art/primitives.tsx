@@ -223,6 +223,45 @@ export function Stars({ box, count, seed, ink = 'cream' }: { box: Box; count: nu
   );
 }
 
+/**
+ * A QR-style mark: three finder squares and a seeded field of modules. It is
+ * a drawing of a code, not a code; nothing scans it.
+ */
+export function QrMark({ x, y, size, seed, ink = 'ink', ground = 'cream' }: { x: number; y: number; size: number; seed: number; ink?: Ink; ground?: Ink }) {
+  const n = 21;
+  const m = size / n;
+  const next = seeded(seed);
+  const inFinder = (c: number, r: number) => (c < 8 && r < 8) || (c > 12 && r < 8) || (c < 8 && r > 12);
+  const modules: Array<readonly [number, number]> = [];
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < n; c++) {
+      if (!inFinder(c, r) && next() < 0.48) modules.push([c, r]);
+    }
+  }
+  const finders: Array<readonly [number, number]> = [
+    [0, 0],
+    [14, 0],
+    [0, 14],
+  ];
+  return (
+    <g>
+      <Rect x={x - m} y={y - m} w={size + 2 * m} h={size + 2 * m} ink={ground} />
+      {finders.map(([c, r]) => (
+        <g key={`${c}-${r}`}>
+          <Rect x={x + c * m} y={y + r * m} w={7 * m} h={7 * m} ink={ink} />
+          <Rect x={x + (c + 1) * m} y={y + (r + 1) * m} w={5 * m} h={5 * m} ink={ground} />
+          <Rect x={x + (c + 2) * m} y={y + (r + 2) * m} w={3 * m} h={3 * m} ink={ink} />
+        </g>
+      ))}
+      <g className={fillOf(ink)}>
+        {modules.map(([c, r]) => (
+          <rect key={`${c}-${r}`} x={x + c * m} y={y + r * m} width={m} height={m} />
+        ))}
+      </g>
+    </g>
+  );
+}
+
 /** The brand's name in its box. Red is allowed here and almost nowhere else. */
 export function Wordmark({ x, y, w }: { x: number; y: number; w: number }) {
   const h = w * 0.3;

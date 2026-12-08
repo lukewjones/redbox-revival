@@ -61,7 +61,7 @@
 .key {
   display: block;
   aspect-ratio: 1;
-  border: 1.5px solid var(--c-ink);
+  border: 1.5px solid var(--fg);
   border-radius: var(--r-1);
   background: transparent;
   transition:
@@ -126,12 +126,11 @@
 }
 
 .bar[data-kind='subs'] {
-  background: var(--c-ink);
+  background: var(--fg);
 }
 
 .bar[data-kind='rent'] {
   background: var(--c-lamp);
-  box-shadow: inset 0 0 0 1.5px var(--c-ink);
   transition-delay: 250ms;
 }
 
@@ -208,7 +207,7 @@
 /* Beat one: every square is a month paid for. */
 :global(:root[data-pin='on']) .hold[data-beat='0'] .cell {
   opacity: 1;
-  background: var(--c-ink);
+  background: var(--fg);
 }
 
 /* Bars grow only once their beat arrives. */

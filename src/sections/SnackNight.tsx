@@ -2,6 +2,7 @@ import { PopcornBox } from '@/art/Campaign';
 import { SNACK_DEAL } from '@/content/data';
 import { Reveal } from '@/motion/Reveal';
 import { SnackBox } from './SnackBox';
+import { Steps } from './Steps';
 import styles from './SnackNight.module.css';
 
 export function SnackNight() {
@@ -14,16 +15,7 @@ export function SnackNight() {
             {SNACK_DEAL.headline[0]} <em>{SNACK_DEAL.headline[1]}</em>
           </h2>
           <p className="lead">{SNACK_DEAL.line}</p>
-          <ol className={styles.steps}>
-            {SNACK_DEAL.steps.map((step, i) => (
-              <li key={step} className={styles.step}>
-                <span className={`h2 ${styles.n}`} aria-hidden="true">
-                  {i + 1}
-                </span>
-                <span className="lead">{step}</span>
-              </li>
-            ))}
-          </ol>
+          <Steps steps={SNACK_DEAL.steps} />
           <p className="mono quiet">{SNACK_DEAL.fine}</p>
         </Reveal>
         <SnackBox>

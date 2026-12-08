@@ -1,0 +1,17 @@
+.steps {
+  display: grid;
+  margin-top: var(--s-2);
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--s-3);
+  padding-block: var(--s-3);
+  border-top: var(--hairline);
+}
+
+.n {
+  font-size: var(--t-h3);
+}

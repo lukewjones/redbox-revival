@@ -17,8 +17,8 @@ export function SignUp() {
 
   return (
     <form className={styles.form} onSubmit={submit} data-sent={sent ? 'yes' : 'no'}>
-      <label htmlFor={id} className="lead">
-        Get a heads-up when your nearest kiosk is back on.
+      <label htmlFor={id} className="mono">
+        Email
       </label>
       <div className={styles.row}>
         <input
@@ -31,11 +31,11 @@ export function SignUp() {
           className={styles.input}
         />
         <button type="submit" className={styles.button}>
-          Notify me
+          Send me the app
         </button>
       </div>
       <p role="status" className={`mono ${styles.status}`}>
-        {sent ? 'You’re on the list. (Demo: nothing was sent.)' : ''}
+        {sent ? 'Check your inbox for the app and your 2-for-1 code. (Demo: nothing was sent.)' : ''}
       </p>
     </form>
   );

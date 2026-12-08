@@ -1,13 +1,18 @@
 'use client';
 /**
- * The popcorn box, openable. Open it and the lid lifts, kernels pop, and a
- * ticket with a free-rental code rises out. The drawing arrives as children
- * from the server; this flips one attribute and holds the code.
+ * The popcorn box with its QR code. Scan it and a light sweeps the code,
+ * kernels pop, and the app's card slides up with a free-movie code. The
+ * drawing arrives as children from the server; this holds the phase.
  */
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { BOX } from '@/art/Campaign';
 import styles from './SnackNight.module.css';
 
 const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const SCAN_MS = 1100;
+
+type Phase = { readonly kind: 'idle' } | { readonly kind: 'scanning' } | { readonly kind: 'done'; readonly code: string };
+type CSSVars = CSSProperties & { readonly [k: `--${string}`]: string | number };
 
 function makeCode(): string {
   const bytes = new Uint32Array(4);
@@ -15,34 +20,54 @@ function makeCode(): string {
   return `RBX-${Array.from(bytes, (n) => ALPHABET.charAt(n % ALPHABET.length)).join('')}`;
 }
 
+function pct(n: number): string {
+  return `${((n / BOX.view) * 100).toFixed(3)}%`;
+}
+
+const GEOMETRY: CSSVars = {
+  '--qx': pct(BOX.qr.x),
+  '--qy': pct(BOX.qr.y),
+  '--qs': pct(BOX.qr.size),
+};
+
 export function SnackBox({ children }: { children: ReactNode }) {
-  const [code, setCode] = useState<string | null>(null);
-  const open = code !== null;
-  const toggle = () => setCode((c) => (c ? null : makeCode()));
+  const [phase, setPhase] = useState<Phase>({ kind: 'idle' });
+
+  useEffect(() => {
+    if (phase.kind !== 'scanning') return;
+    const id = window.setTimeout(() => setPhase({ kind: 'done', code: makeCode() }), SCAN_MS);
+    return () => window.clearTimeout(id);
+  }, [phase]);
+
+  const scan = () => setPhase((p) => (p.kind === 'scanning' ? p : { kind: 'scanning' }));
 
   return (
-    <div className={styles.box} data-open={open ? 'yes' : 'no'}>
-      <div className={styles.art} onClick={toggle}>
+    <div className={styles.box} data-phase={phase.kind} style={GEOMETRY}>
+      <div className={styles.art} onClick={scan}>
         {children}
-        <div className={styles.mouth} aria-hidden="true">
-          <div className={styles.ticket}>
-            <span className={styles.ticketTop}>Free movie night</span>
-            <span className={styles.code}>{code ?? 'RBX-····'}</span>
-          </div>
+        <div className={styles.qr} aria-hidden="true">
+          <span className={styles.beam} />
+        </div>
+        <div className={styles.card} aria-hidden="true">
+          <span className={styles.cardTop}>
+            <span className={styles.mark}>redbox</span> Free movie unlocked
+          </span>
+          <span className={styles.code}>{phase.kind === 'done' ? phase.code : 'RBX-····'}</span>
+          <span className={styles.cardTop}>Opens in the app</span>
         </div>
       </div>
       <div className={styles.controls}>
-        <button type="button" className={styles.open} onClick={toggle} aria-expanded={open}>
-          {open ? 'Close the box' : 'Open the box'}
+        <button type="button" className={styles.scan} onClick={scan} disabled={phase.kind === 'scanning'}>
+          {phase.kind === 'done' ? 'Scan another box' : 'Scan the code'}
         </button>
         <p className={styles.status} aria-live="polite">
-          {open ? (
+          {phase.kind === 'idle' ? 'Point your phone at the box.' : null}
+          {phase.kind === 'scanning' ? 'Scanning…' : null}
+          {phase.kind === 'done' ? (
             <>
-              Your code: <em>{code}</em>
+              Free movie: <em>{phase.code}</em>
             </>
-          ) : (
-            'There’s a code inside.'
-          )}
+          ) : null}
         </p>
       </div>
     </div>

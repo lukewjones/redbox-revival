@@ -1,5 +1,5 @@
 import { Billboard } from '@/art/Campaign';
-import { LINE } from '@/content/data';
+import { FIRST_NIGHT, LINE } from '@/content/data';
 import { PANELS } from './shared';
 import { Reveal } from '@/motion/Reveal';
 import { Wordmark } from './Brand';
@@ -8,7 +8,7 @@ import styles from './Ending.module.css';
 
 export function Ending() {
   return (
-    <section id="welcome" className={`night section ${styles.ending}`} aria-labelledby="welcome-title">
+    <section id="welcome" className="paper section" aria-labelledby="welcome-title">
       <div className={`wrap ${styles.grid}`}>
         <Reveal>
           <h2 id="welcome-title" className="display">
@@ -18,7 +18,12 @@ export function Ending() {
             {LINE.first} {LINE.second}
           </p>
         </Reveal>
-        <SignUp />
+        <div className={styles.offer}>
+          <p className="mono quiet">First movie night</p>
+          <p className="h2">{FIRST_NIGHT.headline}</p>
+          <p className="lead">{FIRST_NIGHT.line}</p>
+          <SignUp />
+        </div>
       </div>
     </section>
   );

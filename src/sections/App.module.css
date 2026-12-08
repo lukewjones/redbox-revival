@@ -1,0 +1,264 @@
+.grid {
+  display: grid;
+  gap: var(--s-6);
+  align-items: center;
+}
+
+.copy {
+  display: grid;
+  gap: var(--s-4);
+}
+
+/*
+ * The room, the TV glass and the phone share one grid cell. The glass is
+ * placed by width-relative margins (margins in % resolve against width), so
+ * it tracks the drawing at any size. The phone leans in over the right edge.
+ */
+.demo {
+  container: demo / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.room {
+  grid-area: 1 / 1;
+  border-radius: var(--r-1);
+  overflow: hidden;
+}
+
+.roomArt {
+  width: 100%;
+  height: auto;
+}
+
+.mark {
+  display: inline-block;
+  padding: 0.2em 0.4em 0.15em;
+  border-radius: var(--r-1);
+  background: var(--c-red);
+  color: var(--c-cream);
+  font-family: var(--font-display), 'Arial Narrow', sans-serif;
+  font-stretch: var(--stretch-display);
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* ---- TV ----------------------------------------------------------------- */
+
+.tv {
+  grid-area: 1 / 1;
+  align-self: start;
+  margin-left: var(--tx);
+  margin-top: var(--ty);
+  width: var(--tw);
+  aspect-ratio: var(--t-ratio);
+  display: grid;
+  overflow: hidden;
+  color: var(--c-cream);
+  font-size: 2.4cqw;
+}
+
+.idle,
+.now {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8em;
+}
+
+.idle {
+  flex-direction: column;
+}
+
+.idle .mark {
+  font-size: 2.2em;
+}
+
+.now {
+  justify-content: flex-start;
+  padding: 0 6%;
+  background: var(--c-dusk);
+}
+
+:global(:root[data-motion='on']) .now {
+  animation: tune 700ms var(--ease) both;
+}
+
+/* A screen coming on: a bright line, then the picture. */
+@keyframes tune {
+  0% {
+    clip-path: inset(49.5% 0 49.5% 0);
+    filter: brightness(2.2);
+  }
+  40% {
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    filter: none;
+  }
+}
+
+.poster {
+  height: 80%;
+  width: auto;
+  border-radius: var(--r-1);
+}
+
+.nowText {
+  display: grid;
+  gap: 0.3em;
+}
+
+.nowLabel {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8em;
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  color: var(--c-lamp);
+}
+
+.nowTitle {
+  font-family: var(--font-display), 'Arial Narrow', sans-serif;
+  font-stretch: var(--stretch-display);
+  font-weight: 800;
+  font-size: 2.4em;
+  line-height: 0.95;
+}
+
+/* ---- Phone -------------------------------------------------------------- */
+
+/* Above the TV: the picture's tune-in animation makes its own layer, which
+   would otherwise paint over the phone where they overlap. */
+.phone {
+  position: relative;
+  z-index: 1;
+  grid-area: 1 / 1;
+  align-self: end;
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  width: 30%;
+  aspect-ratio: 9 / 17;
+  margin: 0 2% -6% 0;
+  padding: 1.1em 0.8em;
+  border: 0.45em solid var(--c-ink);
+  border-radius: 1.6em;
+  background: var(--c-cream);
+  color: var(--c-ink);
+  font-size: 1.7cqw;
+  box-shadow: 0 0 0 1px var(--hairline-color);
+}
+
+.appHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4em;
+}
+
+.appHead .mark {
+  font-size: 1.2em;
+}
+
+.appSub,
+.appFoot {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.list {
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: 0.4em;
+}
+
+.row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4em;
+  min-height: 2.6em;
+  padding: 0.4em 0.6em;
+  border: 1px solid color-mix(in srgb, var(--c-ink) 25%, transparent);
+  border-radius: var(--r-1);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 200ms var(--ease),
+    transform 150ms var(--ease);
+}
+
+.row:hover {
+  border-color: var(--c-ink);
+}
+
+.row:active {
+  transform: scale(0.98);
+}
+
+.row[aria-pressed='true'] {
+  background: var(--c-ink);
+  color: var(--c-cream);
+}
+
+.rowName {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tag {
+  flex: none;
+  padding: 0.15em 0.5em;
+  border-radius: var(--r-2);
+  background: var(--c-lamp);
+  color: var(--c-ink);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8em;
+}
+
+.tag[data-free='yes'] {
+  background: var(--c-screen);
+}
+
+.appFoot {
+  color: color-mix(in srgb, var(--c-ink) 65%, transparent);
+}
+
+.demo[data-playing='yes'] .appFoot {
+  color: var(--c-ink);
+}
+
+/* Narrow: the phone steps out from the room and sits under it, full size. */
+@container demo (max-width: 560px) {
+  .phone {
+    grid-area: 2 / 1;
+    justify-self: center;
+    width: min(100%, 20rem);
+    aspect-ratio: auto;
+    margin: var(--s-4) 0 0;
+    font-size: 1rem;
+  }
+
+  .row {
+    min-height: var(--target);
+  }
+
+  .tv {
+    font-size: 3.4cqw;
+  }
+}
+
+@media (min-width: 960px) {
+  .grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--s-7);
+  }
+}

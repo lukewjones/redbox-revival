@@ -28,9 +28,10 @@ npm run typecheck
   `query.ts` decides motion and pinning once, in `<head>`, before first paint.
 - `src/kiosk/` — the live layer over the machine: the glass and the slot.
 - `src/sections/` — the page, top to bottom: hero, switch it back on, how it
-  works, prices, the math (one pinned sequence, with the calculator folded
-  under it), snack night, this week, find one, welcome
-  back, and the billboard as the footer.
+  works (the app: tap a movie on the phone, it plays on the TV), prices, the
+  math (one pinned sequence, calculator folded under it), the kiosk, snack
+  night (scan the QR on the popcorn box), new this week, welcome back with the
+  2-for-1 first night, and the billboard as the footer.
 
 ## Motion rules
 

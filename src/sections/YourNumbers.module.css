@@ -1,5 +1,6 @@
 .band {
   padding-block: var(--s-4);
+  border-bottom: var(--hairline);
 }
 
 .summary {
@@ -28,7 +29,7 @@
   width: var(--target);
   height: var(--target);
   border-radius: var(--r-2);
-  background: var(--c-cream);
+  background: var(--fg);
   transition:
     background 200ms var(--ease),
     transform 300ms var(--ease);
@@ -43,7 +44,7 @@
   width: 14px;
   height: 2px;
   margin: -1px 0 0 -7px;
-  background: var(--c-ink);
+  background: var(--bg);
 }
 
 .chev::after {

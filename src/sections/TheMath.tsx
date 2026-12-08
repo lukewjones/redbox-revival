@@ -1,6 +1,6 @@
 import { EXAMPLE_HABITS, PERSONAS, SERVICES, TIERS } from '@/content/data';
 import type { Month } from '@/content/types';
-import { compareYear, wholeDollars } from '@/lib/money';
+import { cents, compareYear, wholeDollars } from '@/lib/money';
 import { Hold } from '@/motion/Hold';
 import type { CSSProperties } from 'react';
 import styles from './TheMath.module.css';
@@ -36,12 +36,15 @@ export function TheMath() {
   const rentBar: CSSVars = { '--w': (year.rentals / top).toFixed(4) };
   const keeps = PERSONAS.map((p) => ({ label: p.label, keep: compareYear(p.habits, prices).verdict.gap }));
 
+  const perService = wholeDollars(cents(Math.round(EXAMPLE_HABITS.monthlyStreaming / SERVICES.length)));
+
+  // An example, said as one: "say you pay for…", never a claim about anyone.
   const beats = [
-    { lead: 'Four streaming services.', sub: 'Paid for, every month.' },
-    { lead: `Watched in ${watched} of ${paid} months.`, sub: 'The rest just sent a bill.' },
+    { lead: `Say you pay for ${SERVICES.length} streaming services.`, sub: `That’s ${paid} bills a year.` },
+    { lead: `Now count the months you used them.`, sub: `Maybe ${watched}. The rest just sent a bill.` },
     {
       lead: `${wholeDollars(year.subscriptions)} a year for that.`,
-      sub: `The same movie nights at the kiosk: ${wholeDollars(year.rentals)}.`,
+      sub: `At ${perService} each. The same movie nights on Redbox: ${wholeDollars(year.rentals)}.`,
     },
     { lead: 'You keep the difference.', sub: 'Every year. Mostly watch TV? Keep your subscription.' },
   ] as const;
@@ -53,7 +56,7 @@ export function TheMath() {
       after="your-numbers"
       label="the math"
       labelledBy="math-title"
-      className={`paper ${styles.hold}`}
+      className={`night ${styles.hold}`}
     >
       <div className={`wrap ${styles.layout}`}>
         <div className={styles.copy}>

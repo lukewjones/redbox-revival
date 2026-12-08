@@ -3,7 +3,7 @@
  * The page renders from this module and adds no facts of its own.
  */
 import { cents, dollars, ZERO, type Habits } from '@/lib/money';
-import type { FindOne, Lineup, Persona, Rung, Service, SnackDeal, Tiers, Title } from './types';
+import type { Lineup, Offer, Persona, Rung, Service, SnackDeal, Tiers, Title } from './types';
 
 export const LINE = {
   first: 'Pay for the movie.',
@@ -220,20 +220,20 @@ export const PERSONAS = [
   {
     id: 'families',
     label: 'Families',
-    line: 'Friday film night, once a week.',
+    line: 'Friday movie night, every week.',
     habits: { monthlyStreaming: dollars(64), newFilmsPerMonth: 4, openingNightsPerYear: 0 },
   },
   {
     id: 'students',
-    label: 'Students',
-    line: 'The one everyone’s talking about. Then stop.',
+    label: 'College students',
+    line: 'Free movies, plus the one everyone’s talking about.',
     habits: { monthlyStreaming: dollars(38), newFilmsPerMonth: 2, openingNightsPerYear: 2 },
   },
   {
-    id: 'regulars',
-    label: 'Old regulars',
-    line: 'Picking at the machine was half the fun.',
-    habits: { monthlyStreaming: dollars(52), newFilmsPerMonth: 3, openingNightsPerYear: 1 },
+    id: 'new-release-fans',
+    label: 'New-release fans',
+    line: 'Opening night, without the theater.',
+    habits: { monthlyStreaming: dollars(70), newFilmsPerMonth: 2, openingNightsPerYear: 4 },
   },
 ] as const satisfies readonly Persona[];
 
@@ -244,18 +244,28 @@ export const PERSONAS = [
 export const SNACK_DEAL = {
   partner: 'Hartley’s Market',
   headline: ['Buy the popcorn.', 'The movie’s on us.'],
-  line: 'Every box of Redbox popcorn has a free rental code inside.',
-  steps: ['Grab a box at Hartley’s.', 'Find the code inside.', 'Tap it in at the kiosk.'],
-  fine: 'One free new release per code.',
+  line: 'Every box of Redbox popcorn has a QR code. Scan it for a free movie in the app.',
+  steps: ['Grab Redbox popcorn at the store.', 'Scan the code on the box.', 'Your movie’s free in the app.'],
+  fine: 'One free new release per box.',
 } as const satisfies SnackDeal;
 
 export const LINEUP = {
-  heading: 'This week at the kiosk.',
+  heading: 'New this week.',
   titles: ['kettle-lake', 'orbit-ohio', 'moth-hour'],
 } as const satisfies Lineup<TitleSlug>;
 
-export const FIND_ONE = {
-  heading: 'Look for the light.',
-  line: 'Back on, by the door, at grocery stores near you.',
-  sides: { left: 'Back on.', right: 'Films from $0.00' },
-} as const satisfies FindOne;
+/** What the phone in "How it works" lists: two to rent, two free. */
+export const APP_PICKS = ['kettle-lake', 'moth-hour', 'low-tide-at-mercy', 'paper-lanterns'] as const satisfies readonly [
+  TitleSlug,
+  TitleSlug,
+  TitleSlug,
+  TitleSlug,
+];
+
+/** Where the kiosks stand. */
+export const KIOSK_PLACES = ['grocery stores', 'shopping centers', 'convenience stores', 'libraries'] as const;
+
+export const FIRST_NIGHT = {
+  headline: 'Your first movie night is two for one.',
+  line: 'Get the app and your first two new releases cost the price of one.',
+} as const satisfies Offer;

@@ -12,7 +12,7 @@ export function Hero() {
         <h1 id="hero-title" className={`display ${styles.line}`}>
           <span className={styles.half}>{LINE.first}</span> <em className={styles.half}>{LINE.second}</em>
         </h1>
-        <p className={`lead ${styles.sub}`}>The red kiosk is back on. Pick a film, pay for that film, and nothing else.</p>
+        <p className={`lead ${styles.sub}`}>Redbox is back on your phone, your TV and the kiosk by the door. Free movies with ads. New ones, rented once. No subscription.</p>
       </div>
       <NightLot panels={PANELS} className={styles.art} />
       <Ticker />
