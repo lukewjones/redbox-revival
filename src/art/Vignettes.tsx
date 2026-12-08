@@ -3,33 +3,33 @@
  * living room, the couch. All share one frame (960 × 660) and one floor line
  * (GROUND), so whatever device stands in front of them stands on the floor.
  */
-import { Art, Circle, Ellipse, Halftone, LampPost, Poly, Rect, Rule, Shape, Stars } from './primitives';
+import { KIOSK_PARTS } from './Kiosk';
+import { Art, Circle, Ellipse, Halftone, LampPost, Poly, Rect, Shape, Stars } from './primitives';
 
 export const VIGNETTE = { w: 960, h: 660, ground: 580 } as const;
 const G = VIGNETTE.ground;
 const VIEW = `0 0 ${VIGNETTE.w} ${VIGNETTE.h}`;
 
-/** By the door of the store, under the lot's light. */
-export function LotScene({ className }: { className?: string }) {
+/**
+ * By the door of the store, at night. The machine itself is not drawn here;
+ * it stands in front, on the floor line. The door's light and the lamp carry
+ * KIOSK_PARTS.lit, so the scene stays dark until the section switches it on.
+ */
+export function StoreScene({ className }: { className?: string }) {
   return (
     <Art viewBox={VIEW} className={className} crop>
       <Rect x={0} y={0} w={960} h={660} ink="ink" />
-      <Stars box={{ x: 0, y: 0, w: 960, h: 110 }} count={26} seed={44} />
-      <Rect x={0} y={112} w={960} h={10} ink="ink" />
-      <Rect x={0} y={122} w={960} h={G - 122} ink="dusk" />
-      {[40, 690].map((x) => (
-        <g key={x}>
-          <Rect x={x} y={230} w={230} h={G - 250} ink="ink" />
-          <Halftone ink="lamp">
-            <Rect x={x} y={230} w={230} h={G - 250} />
-          </Halftone>
-          <Rect x={x + 113} y={230} w={4} h={G - 250} ink="dusk" />
-        </g>
-      ))}
+      <Stars box={{ x: 0, y: 0, w: 960, h: 56 }} count={18} seed={24} />
+      <Rect x={0} y={64} w={960} h={G - 64} ink="dusk" />
+      {/* The store's door */}
+      <Rect x={44} y={190} w={170} h={G - 190} ink="ink" />
+      <g className={KIOSK_PARTS.lit}>
+        <Rect x={44} y={190} w={170} h={G - 190} ink="lamp" />
+        <Rect x={127} y={190} w={4} h={G - 190} ink="dusk" />
+      </g>
       <Rect x={0} y={G} w={960} h={660 - G} ink="ink" />
       <Rect x={0} y={G - 2} w={960} h={5} ink="cream" />
-      <Rule from={[0, 628]} to={[960, 628]} ink="dusk" weight={4} dash="46 34" />
-      <LampPost x={920} top={30} ground={G + 4} reach={250} arm={-440} />
+      <LampPost x={924} top={64} ground={G + 4} reach={270} arm={-444} lightClass={KIOSK_PARTS.lit} />
     </Art>
   );
 }

@@ -1,21 +1,19 @@
 import { ScrollDirector } from '@/motion/director';
-import { BackOn } from '@/sections/BackOn';
 import { SiteBar } from '@/sections/Brand';
+import { Comeback } from '@/sections/Comeback';
 import { Ending, Footer } from '@/sections/Ending';
-import { Everywhere } from '@/sections/Everywhere';
 import { Hero } from '@/sections/Hero';
 import { Ladder } from '@/sections/Ladder';
-import { Machine } from '@/sections/Machine';
 import { SnackNight } from '@/sections/SnackNight';
 import { TheMath } from '@/sections/TheMath';
 import { ThisWeek } from '@/sections/ThisWeek';
 import { YourNumbers } from '@/sections/YourNumbers';
 
 /*
- * The order follows the plan: what's back, how it works (one Redbox as
- * kiosk, TV and phone),
- * what it costs, why it's better, the kiosk for anyone who misses it, the
- * popcorn deal, what's new, and the first-night offer.
+ * The order follows the plan: it's back; the kiosk comes back on, how it
+ * works, and the same Redbox on your TV and phone (one sequence); what it
+ * costs; why it's better; the popcorn deal; what's new; the first-night offer.
+ * Surfaces alternate night and paper all the way down.
  */
 export default function Page() {
   return (
@@ -24,12 +22,10 @@ export default function Page() {
       <SiteBar />
       <main id="main">
         <Hero />
-        <BackOn />
-        <Everywhere />
+        <Comeback />
         <Ladder />
         <TheMath />
         <YourNumbers />
-        <Machine />
         <SnackNight />
         <ThisWeek />
         <Ending />

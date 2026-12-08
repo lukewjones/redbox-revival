@@ -1,0 +1,567 @@
+/*
+ * One story in six beats, in one framed scene.
+ *
+ * Unpinned (default): three rows. The kiosk frame with its switch and its
+ * working screen, then the TV in its room, then the phone on its couch.
+ *
+ * Pinned (:root[data-pin='on']): one frame holds. The scroll switches the
+ * machine on (beat 1), moves in to the glass (2) and the slot (3), then the
+ * real kiosk hands over to the red device, which morphs into a TV (4) and a
+ * phone (5) while the scene behind crossfades from store to room to couch.
+ *
+ * Everything in a frame is measured in --u, so frame, machine and device
+ * keep their proportions at any size. A frame is 96 × 66 units; the floor
+ * line is 8 units up from its bottom edge.
+ */
+
+.layout {
+  --u: clamp(3.4px, 0.55vw, 6.8px);
+  display: grid;
+  gap: var(--s-7);
+  padding-block: var(--s-8);
+}
+
+.row {
+  display: grid;
+  gap: var(--s-5);
+  align-items: center;
+}
+
+.beats {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.beat {
+  display: grid;
+  gap: var(--s-2);
+  align-content: start;
+  padding-top: var(--s-3);
+  border-top: var(--hairline);
+}
+
+.pinOnly {
+  display: none;
+}
+
+@media (min-width: 880px) {
+  .row {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+/* ---- Frames ------------------------------------------------------------ */
+
+.plate {
+  position: relative;
+  width: calc(96 * var(--u));
+  height: calc(66 * var(--u));
+  margin-inline: auto;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--r-1);
+  box-shadow: 0 0 0 1px var(--hairline-color);
+}
+
+.camera {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 42%;
+  transition: transform var(--dur-beat) var(--ease);
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 900ms var(--ease);
+}
+
+/* The real machine: the same drawing as everywhere else, 47 units wide,
+   standing on the floor line. Anchored from the top so that, unpinned, its
+   screen can step out below the frame at a readable size. */
+.machine {
+  position: absolute;
+  left: 50%;
+  top: calc(7.9 * var(--u));
+  width: calc(47 * var(--u));
+  transform: translateX(-50%);
+  transition: opacity 400ms var(--ease);
+}
+
+/* ---- Power: off since 2024, until the switch (or the scroll) ------------ */
+
+.plate :global(.kiosk-lit) {
+  opacity: 0;
+  transition: opacity 200ms linear;
+}
+
+.plate :global(.kiosk-dark) {
+  transition: opacity 600ms var(--ease);
+}
+
+.power[data-power='on'] .plate :global(.kiosk-lit),
+:global(:root[data-pin='on']) .hold:not([data-beat='0']) .plate :global(.kiosk-lit) {
+  opacity: 1;
+}
+
+.power[data-power='on'] .plate :global(.kiosk-dark),
+:global(:root[data-pin='on']) .hold:not([data-beat='0']) .plate :global(.kiosk-dark) {
+  opacity: 0;
+}
+
+/* Lamps and screens don't snap on. They stutter, then hold. */
+:global(:root[data-motion='on']) .power[data-power='on'] .plate :global(.kiosk-lit),
+:global(:root[data-pin='on']) .hold:not([data-beat='0']) .plate :global(.kiosk-lit) {
+  animation: warm 1.1s steps(1) both;
+}
+
+@keyframes warm {
+  0% { opacity: 0; }
+  12% { opacity: 1; }
+  20% { opacity: 0.15; }
+  34% { opacity: 1; }
+  42% { opacity: 0.4; }
+  56%, 100% { opacity: 1; }
+}
+
+/* While it's off, the working screen and slot rest. */
+.machine [data-part='screen'],
+.machine [data-part='slot'] {
+  opacity: 0.3;
+  pointer-events: none;
+  transition: opacity 400ms var(--ease) 500ms;
+}
+
+.power[data-power='on'] .machine [data-part='screen'],
+.power[data-power='on'] .machine [data-part='slot'],
+:global(:root[data-pin='on']) .hold:not([data-beat='0']) .machine [data-part='screen'],
+:global(:root[data-pin='on']) .hold:not([data-beat='0']) .machine [data-part='slot'] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Pinned, the screen sits on the glass: hide it entirely until power, so
+   the out-of-service sign shows. */
+:global(:root[data-pin='on']) .hold[data-beat='0'] .machine [data-part='screen'] {
+  opacity: 0;
+}
+
+/* Unpinned, the screen sits below the frame: leave room for it. */
+:global(:root[data-pin='off']) .power .plate {
+  margin-bottom: 21rem;
+}
+
+/* ---- The switch -------------------------------------------------------- */
+
+.switchRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-3) var(--s-4);
+  margin-top: var(--s-4);
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: var(--target);
+  padding: 0 var(--s-4) 0 var(--s-2);
+  border: 0;
+  border-radius: var(--r-2);
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 150ms var(--ease);
+}
+
+.switch:active {
+  transform: scale(0.97);
+}
+
+.knob {
+  position: relative;
+  width: 3rem;
+  height: 1.75rem;
+  border-radius: var(--r-2);
+  background: var(--c-dusk);
+  transition: background 300ms var(--ease);
+}
+
+.knob::after {
+  content: '';
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: var(--r-2);
+  background: var(--c-cream);
+  transition: transform 300ms var(--ease);
+}
+
+.power[data-power='on'] .knob {
+  background: var(--c-lamp);
+}
+
+.power[data-power='on'] .knob::after {
+  transform: translateX(1.25rem);
+}
+
+.status {
+  font-family: var(--font-display), 'Arial Narrow', sans-serif;
+  font-stretch: var(--stretch-display);
+  font-weight: 800;
+  font-size: var(--t-h3);
+}
+
+/* ---- The red device and its three forms -------------------------------- */
+/* Each form is a set of custom properties: body size (--w, --h, in --u),
+   corners (--r), colour (--body, always the brand red), where the screen
+   sits (--sx/--sy/--sw/--sh), its type size (--fs), its top padding (--pt),
+   and which parts show (--k kiosk, --t TV, --p phone). The real properties
+   read from them and transition, so a change of form is a morph. */
+
+.device[data-form='kiosk'] {
+  --w: 47;
+  --h: 50;
+  --r: 0.8;
+  --body: var(--c-red);
+  --sx: 30%;
+  --sy: 22%;
+  --sw: 40%;
+  --sh: 36%;
+  --fs: 1.15;
+  --pt: 0.7em;
+  --k: 1;
+  --t: 0;
+  --p: 0;
+}
+
+.device[data-form='tv'],
+:global(:root[data-pin='on']) .hold[data-beat='4'] .morph {
+  --w: 68;
+  --h: 40;
+  --r: 1.2;
+  --body: var(--c-red);
+  --sx: 2.5%;
+  --sy: 4.5%;
+  --sw: 95%;
+  --sh: 91%;
+  --fs: 1.75;
+  --pt: 0.7em;
+  --k: 0;
+  --t: 1;
+  --p: 0;
+}
+
+.device[data-form='phone'],
+:global(:root[data-pin='on']) .hold[data-beat='5'] .morph {
+  --w: 24;
+  --h: 48;
+  --r: 3.6;
+  --body: var(--c-red);
+  --sx: 6%;
+  --sy: 5%;
+  --sw: 88%;
+  --sh: 90%;
+  --fs: 1.45;
+  --pt: 2.2em;
+  --k: 0;
+  --t: 0;
+  --p: 1;
+}
+
+/* The device stands on the floor line. Only the TV needs room for a stand. */
+.device {
+  --morph: 1000ms var(--ease);
+  --fade: 450ms var(--ease);
+  position: absolute;
+  left: 50%;
+  bottom: calc(8 * var(--u));
+  display: grid;
+  justify-items: center;
+  padding-bottom: calc(var(--t) * 5 * var(--u));
+  transform: translateX(-50%);
+  transition:
+    padding-bottom var(--morph),
+    opacity 400ms var(--ease);
+}
+
+.body {
+  position: relative;
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  border-radius: calc(var(--r) * var(--u));
+  background: var(--body);
+  box-shadow: 0 0 0 1px var(--hairline-color);
+  overflow: hidden;
+  transition:
+    width var(--morph),
+    height var(--morph),
+    border-radius var(--morph),
+    background-color var(--morph);
+}
+
+.screen {
+  position: absolute;
+  z-index: 1;
+  left: var(--sx);
+  top: var(--sy);
+  width: var(--sw);
+  height: var(--sh);
+  container: screen / size;
+  padding: var(--pt) 0.7em 0.7em;
+  border-radius: calc(0.5 * var(--u));
+  background: var(--c-ink);
+  color: var(--c-cream);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: calc(var(--fs) * var(--u));
+  line-height: 1.2;
+  overflow: hidden;
+  transition:
+    left var(--morph),
+    top var(--morph),
+    width var(--morph),
+    height var(--morph),
+    padding var(--morph),
+    font-size var(--morph);
+}
+
+/* ---- Parts that belong to one form ------------------------------------ */
+
+.header,
+.panel,
+.slot,
+.kick {
+  position: absolute;
+  opacity: var(--k);
+  transition: opacity var(--fade);
+}
+
+.header {
+  top: 3%;
+  left: 0;
+  right: 0;
+  color: var(--c-cream);
+  text-align: center;
+  font-family: var(--font-display), 'Arial Narrow', sans-serif;
+  font-stretch: var(--stretch-display);
+  font-weight: 800;
+  font-size: calc(5 * var(--u));
+  line-height: 1;
+}
+
+.panel {
+  top: 22%;
+  width: 21%;
+  height: 52%;
+  border: calc(0.5 * var(--u)) solid var(--c-ink);
+  border-radius: calc(0.3 * var(--u));
+  background: var(--c-ink);
+  overflow: hidden;
+}
+
+.panel svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.left {
+  left: 5%;
+}
+
+.right {
+  right: 5%;
+}
+
+.slot {
+  left: 34%;
+  top: 64%;
+  width: 32%;
+  height: 4%;
+  border: calc(0.5 * var(--u)) solid var(--c-ink);
+  background: var(--c-screen);
+}
+
+.kick {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10%;
+  background: var(--c-ink);
+}
+
+.notch,
+.homebar {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  border-radius: var(--r-2);
+  background: var(--c-red);
+  transform: translateX(-50%);
+  opacity: var(--p);
+  transition: opacity var(--fade);
+}
+
+.notch {
+  top: 6.5%;
+  width: 28%;
+  height: 2.6%;
+}
+
+.homebar {
+  bottom: 7%;
+  width: 34%;
+  height: 0.9%;
+  background: color-mix(in srgb, var(--c-cream) 55%, transparent);
+}
+
+.stand {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: calc(26 * var(--u));
+  height: calc(5 * var(--u));
+  transform: translateX(-50%);
+  opacity: var(--t);
+  transition: opacity var(--fade);
+}
+
+/* Neck and foot: two flat shapes. */
+.stand::before,
+.stand::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--c-red);
+}
+
+.stand::before {
+  top: 0;
+  width: 22%;
+  height: 80%;
+}
+
+.stand::after {
+  bottom: 0;
+  width: 100%;
+  height: 20%;
+  border-radius: var(--r-1);
+}
+
+/* ---- Unpinned: the TV and phone frames ---------------------------------- */
+
+:global(:root[data-pin='on']) .flowOnly {
+  display: none;
+}
+
+/* ---- Pinned ------------------------------------------------------------- */
+
+:global(:root[data-pin='on']) .layout {
+  --u: min(0.8svh, 0.5vw);
+  height: 100%;
+  padding-block: var(--s-6) var(--s-7);
+}
+
+:global(:root[data-pin='on']) .row {
+  height: 100%;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+}
+
+:global(:root[data-pin='on']) .pinOnly {
+  display: block;
+}
+
+:global(:root[data-pin='on']) .switchRow {
+  display: none;
+}
+
+:global(:root[data-pin='on']) .plate {
+  overflow: hidden;
+  border-radius: var(--r-1);
+}
+
+/* One beat of words at a time. */
+:global(:root[data-pin='on']) .beats {
+  gap: 0;
+}
+
+:global(:root[data-pin='on']) .beat {
+  grid-area: 1 / 1;
+  border-top: 0;
+  opacity: 0;
+  transform: translateY(1rem);
+  transition:
+    opacity var(--dur-beat) var(--ease),
+    transform var(--dur-beat) var(--ease);
+}
+
+.hold[data-beat='0'] .beat:nth-child(1),
+.hold[data-beat='1'] .beat:nth-child(2),
+.hold[data-beat='2'] .beat:nth-child(3),
+.hold[data-beat='3'] .beat:nth-child(4),
+.hold[data-beat='4'] .beat:nth-child(5),
+.hold[data-beat='5'] .beat:nth-child(6) {
+  opacity: 1;
+  transform: none;
+}
+
+/* The camera: in to the glass, down to the slot, back out. */
+:global(:root[data-pin='on']) .hold[data-beat='2'] .camera {
+  transform: scale(1.7);
+}
+
+:global(:root[data-pin='on']) .hold[data-beat='3'] .camera {
+  transform: translateY(-16%) scale(1.5);
+}
+
+/* The case slides out on its own beat, unless someone is already using it. */
+:global(:root[data-pin='on']) .hold[data-beat='3'] [data-phase='browse'] [data-part='disc'] {
+  transform: none;
+  transition: transform 1100ms var(--ease);
+}
+
+/* The hand-over: the real kiosk fades as the red device, in the same spot,
+   starts to become a TV. The scene crossfades with it. */
+:global(:root[data-pin='on']) .morph {
+  opacity: 0;
+  pointer-events: none;
+}
+
+:global(:root[data-pin='on']) .hold[data-beat='4'] .morph,
+:global(:root[data-pin='on']) .hold[data-beat='5'] .morph {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+:global(:root[data-pin='on']) .hold[data-beat='4'] .machine,
+:global(:root[data-pin='on']) .hold[data-beat='5'] .machine {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sceneLiving,
+.sceneCouch {
+  opacity: 0;
+}
+
+.hold[data-beat='4'] .sceneStore,
+.hold[data-beat='5'] .sceneStore {
+  opacity: 0;
+}
+
+.hold[data-beat='4'] .sceneLiving,
+.hold[data-beat='5'] .sceneCouch {
+  opacity: 1;
+}

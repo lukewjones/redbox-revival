@@ -171,7 +171,7 @@ export function KioskControls({ titles, children }: { titles: readonly ScreenTit
     <div className={styles.root} style={GEOMETRY} data-phase={phase.kind}>
       <div className={styles.drawing}>{children}</div>
 
-      <div ref={screen} className={styles.screen} role="group" aria-label="Kiosk screen">
+      <div ref={screen} className={styles.screen} data-part="screen" role="group" aria-label="Kiosk screen">
         {phase.kind === 'browse' ? (
           <div className={styles.browse}>
             <p className={styles.head}>
@@ -261,6 +261,7 @@ export function KioskControls({ titles, children }: { titles: readonly ScreenTit
       <button
         type="button"
         className={styles.slot}
+        data-part="slot"
         onClick={pressSlot}
         aria-label={phase.kind === 'take' ? 'Take your disc from the slot' : 'Disc slot'}
       />

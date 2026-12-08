@@ -16,16 +16,13 @@ export function SiteBar() {
         <nav aria-label="Sections">
           <ul className={styles.nav}>
             <li>
-              <a href="#everywhere">How it works</a>
+              <a href="#how">How it works</a>
             </li>
             <li>
               <a href="#prices">Prices</a>
             </li>
             <li>
               <a href="#snacks">Free movie night</a>
-            </li>
-            <li>
-              <a href="#kiosk">Kiosks</a>
             </li>
           </ul>
         </nav>

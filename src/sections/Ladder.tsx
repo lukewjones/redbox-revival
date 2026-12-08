@@ -40,7 +40,7 @@ export function Ladder() {
       after="math"
       label="prices"
       labelledBy="prices-title"
-      className={`paper ${styles.hold}`}
+      className={`night ${styles.hold}`}
     >
       <div className={`wrap ${styles.layout}`}>
         <div className={styles.head}>

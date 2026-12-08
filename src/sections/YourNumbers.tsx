@@ -5,7 +5,7 @@ import styles from './YourNumbers.module.css';
 /** The calculator, folded away until someone wants it. Works without JS. */
 export function YourNumbers() {
   return (
-    <section id="your-numbers" className={`paper ${styles.band}`} aria-label="Your numbers">
+    <section id="your-numbers" className={`night ${styles.band}`} aria-label="Your numbers">
       <div className="wrap">
         <details className={styles.details}>
           <summary className={styles.summary}>

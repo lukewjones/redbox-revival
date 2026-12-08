@@ -27,12 +27,12 @@ npm run typecheck
   register elements through ref callbacks. No React state is touched on scroll.
   `query.ts` decides motion and pinning once, in `<head>`, before first paint.
 - `src/kiosk/` — the live layer over the machine: the glass and the slot.
-- `src/sections/` — the page, top to bottom: hero, switch it back on, how it
-  works (one Redbox morphing from kiosk to TV to phone, each in its own scene,
-  with a tappable mock app), prices, the math (calculator folded under it),
-  the kiosk (tap a film, take the disc), snack night (scan the QR on the
-  popcorn box), new this week, welcome back with the 2-for-1 first night, and
-  the billboard as the footer.
+- `src/sections/` — the page, top to bottom: hero; one pinned sequence in
+  which the out-of-service kiosk switches back on, shows how it works (tap a
+  film, take the disc) and then morphs into a TV and a phone, each in its own
+  scene; prices; the math (calculator folded under it); snack night (scan the
+  QR on the popcorn box); new this week; welcome back with the 2-for-1 first
+  night; and the billboard as the footer.
 
 ## Motion rules
 

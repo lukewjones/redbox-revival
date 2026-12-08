@@ -246,8 +246,9 @@
 /* When the glass would be too small to read or to hit with a thumb, the
    screen steps out from the drawing and sits under it at full size. */
 
-@container kiosk (max-width: 399px) {
-  .screen {
+@container kiosk (max-width: 459px) {
+  /* Pinned, the view zooms in to the glass, so the screen stays on it. */
+  :global(:root[data-pin='off']) .screen {
     grid-area: 2 / 1;
     margin: var(--s-3) 0 0;
     width: 100%;
@@ -256,8 +257,8 @@
     font-size: 1rem;
   }
 
-  .row,
-  .page {
+  :global(:root[data-pin='off']) .row,
+  :global(:root[data-pin='off']) .page {
     min-height: var(--target);
   }
 }
