@@ -16,7 +16,7 @@ export function SiteBar() {
         <nav aria-label="Sections">
           <ul className={styles.nav}>
             <li>
-              <a href="#how">How it works</a>
+              <a href="#how">Three ways in</a>
             </li>
             <li>
               <a href="#prices">Prices</a>

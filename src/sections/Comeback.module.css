@@ -1,13 +1,13 @@
 /*
- * One story in six beats, in one framed scene.
+ * One story in four beats, in one framed scene.
  *
  * Unpinned (default): three rows. The kiosk frame with its switch and its
  * working screen, then the TV in its room, then the phone on its couch.
  *
  * Pinned (:root[data-pin='on']): one frame holds. The scroll switches the
- * machine on (beat 1), moves in to the glass (2) and the slot (3), then the
- * real kiosk hands over to the red device, which morphs into a TV (4) and a
- * phone (5) while the scene behind crossfades from store to room to couch.
+ * machine on and eases in so its screen can be used (beat 1), then the real
+ * kiosk hands over to the red device, which morphs into a TV (2) and a phone
+ * (3) while the scene behind crossfades from store to room to couch.
  *
  * Everything in a frame is measured in --u, so frame, machine and device
  * keep their proportions at any size. A frame is 96 × 66 units; the floor
@@ -247,7 +247,7 @@
 }
 
 .device[data-form='tv'],
-:global(:root[data-pin='on']) .hold[data-beat='4'] .morph {
+:global(:root[data-pin='on']) .hold[data-beat='2'] .morph {
   --w: 68;
   --h: 40;
   --r: 1.2;
@@ -264,7 +264,7 @@
 }
 
 .device[data-form='phone'],
-:global(:root[data-pin='on']) .hold[data-beat='5'] .morph {
+:global(:root[data-pin='on']) .hold[data-beat='3'] .morph {
   --w: 24;
   --h: 48;
   --r: 3.6;
@@ -510,26 +510,19 @@
 .hold[data-beat='0'] .beat:nth-child(1),
 .hold[data-beat='1'] .beat:nth-child(2),
 .hold[data-beat='2'] .beat:nth-child(3),
-.hold[data-beat='3'] .beat:nth-child(4),
-.hold[data-beat='4'] .beat:nth-child(5),
-.hold[data-beat='5'] .beat:nth-child(6) {
+.hold[data-beat='3'] .beat:nth-child(4) {
   opacity: 1;
   transform: none;
 }
 
-/* The camera: in to the glass, down to the slot, back out. */
-:global(:root[data-pin='on']) .hold[data-beat='2'] .camera {
-  transform: scale(1.7);
+/* Back on: the view eases in on the machine so its screen and slot can be
+   used. The disc only comes out when someone taps a film. */
+:global(:root[data-pin='on']) .camera {
+  transform-origin: 50% 52%;
 }
 
-:global(:root[data-pin='on']) .hold[data-beat='3'] .camera {
-  transform: translateY(-16%) scale(1.5);
-}
-
-/* The case slides out on its own beat, unless someone is already using it. */
-:global(:root[data-pin='on']) .hold[data-beat='3'] [data-phase='browse'] [data-part='disc'] {
-  transform: none;
-  transition: transform 1100ms var(--ease);
+:global(:root[data-pin='on']) .hold[data-beat='1'] .camera {
+  transform: scale(1.3);
 }
 
 /* The hand-over: the real kiosk fades as the red device, in the same spot,
@@ -539,14 +532,14 @@
   pointer-events: none;
 }
 
-:global(:root[data-pin='on']) .hold[data-beat='4'] .morph,
-:global(:root[data-pin='on']) .hold[data-beat='5'] .morph {
+:global(:root[data-pin='on']) .hold[data-beat='2'] .morph,
+:global(:root[data-pin='on']) .hold[data-beat='3'] .morph {
   opacity: 1;
   pointer-events: auto;
 }
 
-:global(:root[data-pin='on']) .hold[data-beat='4'] .machine,
-:global(:root[data-pin='on']) .hold[data-beat='5'] .machine {
+:global(:root[data-pin='on']) .hold[data-beat='2'] .machine,
+:global(:root[data-pin='on']) .hold[data-beat='3'] .machine {
   opacity: 0;
   pointer-events: none;
 }
@@ -556,12 +549,12 @@
   opacity: 0;
 }
 
-.hold[data-beat='4'] .sceneStore,
-.hold[data-beat='5'] .sceneStore {
+.hold[data-beat='2'] .sceneStore,
+.hold[data-beat='3'] .sceneStore {
   opacity: 0;
 }
 
-.hold[data-beat='4'] .sceneLiving,
-.hold[data-beat='5'] .sceneCouch {
+.hold[data-beat='2'] .sceneLiving,
+.hold[data-beat='3'] .sceneCouch {
   opacity: 1;
 }

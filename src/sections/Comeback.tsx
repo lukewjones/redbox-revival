@@ -12,13 +12,12 @@ import { PANELS, screenTitles } from './shared';
 import styles from './Comeback.module.css';
 
 /*
- * One story in six beats, in one framed scene:
+ * One story in four beats, in one framed scene:
  *   0  the machine, out of service since 2024
- *   1  it comes back on
- *   2  how it works: tap a film (the view moves in to the glass)
- *   3  take the disc (the case slides out)
- *   4  or on your TV (the kiosk becomes a TV; the store becomes a living room)
- *   5  or anywhere at home (the TV becomes a phone, on the couch)
+ *   1  it comes back on (and the view eases in, so its screen can be used:
+ *      tap a film, take the disc)
+ *   2  or on your TV (the kiosk becomes a TV; the store becomes a living room)
+ *   3  or anywhere at home (the TV becomes a phone, on the couch)
  *
  * Pinned, only the first frame shows and the beat drives it. Unpinned
  * (reduced motion, touch, small screens), it unfolds into three frames:
@@ -38,9 +37,7 @@ type Beat = {
 
 const BEATS: readonly Beat[] = [
   { kicker: 'Remember these?', heading: 'The return that’s been overdue for two years.', body: 'But there’s no late fee.' },
-  { heading: 'It’s back on.', body: 'By the door of the store you were going to anyway.' },
-  { kicker: 'How it works', heading: 'Tap a film.', body: 'Every price is on the screen. Try it.' },
-  { heading: 'Take the disc.', body: 'Watch it tonight. Bring it back to any kiosk.' },
+  { heading: 'It’s back on.', body: 'By the door of the store you were going to anyway. Tap a film on the screen.' },
   { kicker: 'Three ways in', heading: 'Or on your TV.', body: 'Open the app. Older movies are free, with a few ads.', pinnedOnly: true },
   { heading: 'Or anywhere at home.', body: 'Rent a new one once, on any screen. No subscription.', pinnedOnly: true },
 ];
@@ -114,13 +111,13 @@ export function Comeback() {
   const [tvBeat, phoneBeat] = BEATS.filter((b) => b.pinnedOnly);
 
   return (
-    <Hold id="how" beats={6} after="prices" label="the kiosk, TV and home" labelledBy="how-title" className={`paper ${styles.hold}`}>
+    <Hold id="how" beats={4} after="prices" label="the kiosk, TV and home" labelledBy="how-title" className={`paper ${styles.hold}`}>
       <div className={`wrap ${styles.layout}`}>
         <h2 id="how-title" className="sr-only">
-          Redbox is back: how it works
+          Redbox is back, three ways in
         </h2>
 
-        {/* The kiosk: out of service, back on, tap a film, take the disc. */}
+        {/* The kiosk: out of service, then back on and ready to use. */}
         <div className={styles.row}>
           <ol className={styles.beats}>
             {BEATS.map((b) => (
