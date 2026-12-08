@@ -54,15 +54,15 @@
 
 .device[data-form='tv'],
 :global(:root[data-pin='on']) .hold[data-beat='1'] .morph {
-  --w: 80;
-  --h: 46;
+  --w: 68;
+  --h: 40;
   --r: 1.2;
   --body: var(--c-red);
   --sx: 2.5%;
   --sy: 4.5%;
   --sw: 95%;
   --sh: 91%;
-  --fs: 2.1;
+  --fs: 1.75;
   --pt: 0.7em;
   --k: 0;
   --t: 1;
@@ -88,14 +88,51 @@
 
 /* ---- The device ------------------------------------------------------- */
 
+/* Each device stands in a framed vignette (96 × 66 units). The scenes share
+   one floor line, 8 units up from the frame's bottom edge (see VIGNETTE). */
 .device {
   --morph: 1000ms var(--ease);
   --fade: 450ms var(--ease);
   position: relative;
+  flex: none;
+  width: calc(96 * var(--u));
+  height: calc(66 * var(--u));
+  border-radius: var(--r-1);
+  box-shadow: 0 0 0 1px var(--hairline-color);
+  overflow: hidden;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 900ms var(--ease);
+}
+
+.sceneKiosk {
+  opacity: var(--k);
+}
+
+.sceneTv {
+  opacity: var(--t);
+}
+
+.scenePhone {
+  opacity: var(--p);
+}
+
+/* The device itself, standing on the floor line. Only the TV needs room
+   underneath for its stand. */
+.rig {
+  position: absolute;
+  left: 50%;
+  bottom: calc(8 * var(--u));
   display: grid;
   justify-items: center;
-  align-content: end;
-  padding-bottom: calc(5 * var(--u));
+  padding-bottom: calc(var(--t) * 5 * var(--u));
+  transform: translateX(-50%);
+  transition: padding-bottom var(--morph);
 }
 
 .body {
@@ -120,9 +157,7 @@
   top: var(--sy);
   width: var(--sw);
   height: var(--sh);
-  display: flex;
-  flex-direction: column;
-  gap: 0.5em;
+  container: screen / size;
   padding: var(--pt) 0.7em 0.7em;
   border-radius: calc(0.5 * var(--u));
   background: var(--c-ink);
@@ -139,63 +174,6 @@
     padding var(--morph),
     font-size var(--morph);
 }
-
-.screenHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5em;
-  padding-bottom: 0.4em;
-  border-bottom: 1px solid color-mix(in srgb, var(--c-cream) 22%, transparent);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-size: 0.8em;
-}
-
-.mark {
-  padding: 0.15em 0.35em 0.1em;
-  border-radius: var(--r-1);
-  background: var(--c-red);
-  color: var(--c-cream);
-  font-family: var(--font-display), 'Arial Narrow', sans-serif;
-  font-stretch: var(--stretch-display);
-  font-weight: 800;
-  font-size: 1.15em;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.rows {
-  display: grid;
-  gap: 0.45em;
-}
-
-.row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5em;
-  padding-bottom: 0.45em;
-  border-bottom: 1px solid color-mix(in srgb, var(--c-cream) 12%, transparent);
-}
-
-.name {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.price {
-  flex: none;
-  padding: 0.1em 0.45em;
-  border-radius: var(--r-2);
-  color: var(--c-ink);
-  font-size: 0.85em;
-}
-
-.price[data-ink='cream'] { background: var(--c-cream); }
-.price[data-ink='lamp'] { background: var(--c-lamp); }
-.price[data-ink='screen'] { background: var(--c-screen); }
 
 /* ---- Parts that belong to one form ------------------------------------ */
 
@@ -347,7 +325,7 @@
 }
 
 :global(:root[data-pin='on']) .stage {
-  --u: min(0.92svh, 0.56vw);
+  --u: min(0.8svh, 0.44vw);
   height: 100%;
   display: grid;
   place-items: center;

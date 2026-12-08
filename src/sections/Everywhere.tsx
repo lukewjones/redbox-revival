@@ -1,7 +1,11 @@
 import { PosterArt } from '@/art/Poster';
-import type { PosterSpec } from '@/content/types';
+import { CouchScene, LivingScene, LotScene } from '@/art/Vignettes';
+import { LADDER_FILM, TIERS, TITLES, titleBySlug } from '@/content/data';
+import type { PosterSpec, Title } from '@/content/types';
+import { price } from '@/lib/money';
 import { Hold } from '@/motion/Hold';
-import { PANELS, screenTitles } from './shared';
+import { RedboxScreen, type ScreenFeature, type ScreenFilm } from './RedboxScreen';
+import { PANELS } from './shared';
 import styles from './Everywhere.module.css';
 
 type Form = 'kiosk' | 'tv' | 'phone';
@@ -12,67 +16,69 @@ const BEATS = [
   { form: 'phone', heading: 'Anywhere at home.', body: 'On your phone or laptop. Couch, kitchen, bed.' },
 ] as const satisfies ReadonlyArray<{ form: Form; heading: string; body: string }>;
 
-type Row = { readonly slug: string; readonly name: string; readonly price: string; readonly ink: string };
+type ScreenData = { feature: ScreenFeature; fresh: ScreenFilm[]; free: ScreenFilm[] };
+
+function asFilm(t: Title): ScreenFilm {
+  const tier = TIERS[t.tier];
+  return { slug: t.slug, name: t.name, price: tier.adSupported ? 'Free' : price(tier.price), ink: tier.ink, poster: t.poster };
+}
+
+/** What the app shows: tonight's opening, then everything new, then everything free. */
+function screenData(): ScreenData {
+  const lead = titleBySlug(LADDER_FILM);
+  const hours = Math.floor(lead.minutes / 60);
+  return {
+    feature: {
+      ...asFilm(lead),
+      flag: TIERS[lead.tier].flag,
+      meta: `${lead.year} · ${lead.genre} · ${hours}h ${lead.minutes % 60}m`,
+    },
+    fresh: TITLES.filter((t) => t.tier !== 'free' && t.slug !== lead.slug).map(asFilm),
+    free: TITLES.filter((t) => t.tier === 'free').map(asFilm),
+  };
+}
 
 /**
  * One Redbox, three shapes. The device is plain markup whose size, corners,
  * colour and screen position all come from custom properties set per form,
  * so changing form is a transition on a handful of properties: the red
- * cabinet narrows and darkens into a TV, the TV folds into a phone, and the
- * same screen, with the same films on it, rides through every step.
+ * cabinet widens into a TV, the TV folds into a phone, and the same screen,
+ * with the same films on it, rides through every step. Behind it, the scene
+ * for each form (store, living room, couch) crossfades with it.
  */
-function Device({ form, morph, rows, panels }: { form: Form; morph: boolean; rows: readonly Row[]; panels: readonly [PosterSpec, PosterSpec] }) {
+function Device({ form, morph, ui, panels }: { form: Form; morph: boolean; ui: ScreenData; panels: readonly [PosterSpec, PosterSpec] }) {
   return (
     <div className={morph ? `${styles.device} ${styles.morph}` : styles.device} data-form={form} aria-hidden="true">
-      <div className={styles.body}>
-        <span className={styles.header}>redbox</span>
-        {panels.map((p, i) => (
-          <span key={i} className={`${styles.panel} ${i === 0 ? styles.left : styles.right}`}>
-            <svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice" focusable="false">
-              <PosterArt spec={p} box={{ x: 0, y: 0, w: 100, h: 150 }} />
-            </svg>
-          </span>
-        ))}
-        <div className={styles.screen}>
-          <p className={styles.screenHead}>
-            <span>Tonight</span>
-            <span className={styles.mark}>redbox</span>
-          </p>
-          <ul className={styles.rows}>
-            {rows.map((r) => (
-              <li key={r.slug} className={styles.row}>
-                <span className={styles.name}>{r.name}</span>
-                <span className={styles.price} data-ink={r.ink}>
-                  {r.price}
-                </span>
-              </li>
-            ))}
-          </ul>
+      {/* The three places it lives; the current form's scene shows. */}
+      <LotScene className={`${styles.scene} ${styles.sceneKiosk}`} />
+      <LivingScene className={`${styles.scene} ${styles.sceneTv}`} />
+      <CouchScene className={`${styles.scene} ${styles.scenePhone}`} />
+      <div className={styles.rig}>
+        <div className={styles.body}>
+          <span className={styles.header}>redbox</span>
+          {panels.map((p, i) => (
+            <span key={i} className={`${styles.panel} ${i === 0 ? styles.left : styles.right}`}>
+              <svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice" focusable="false">
+                <PosterArt spec={p} box={{ x: 0, y: 0, w: 100, h: 150 }} />
+              </svg>
+            </span>
+          ))}
+          <div className={styles.screen}>
+            <RedboxScreen {...ui} />
+          </div>
+          <span className={styles.slot} />
+          <span className={styles.kick} />
+          <span className={styles.notch} />
+          <span className={styles.homebar} />
         </div>
-        <span className={styles.slot} />
-        <span className={styles.kick} />
-        <span className={styles.notch} />
-        <span className={styles.homebar} />
+        <span className={styles.stand} />
       </div>
-      <span className={styles.stand} />
     </div>
   );
 }
 
 export function Everywhere() {
-  // A spread across the tiers: one opening night, two new, one free.
-  const all = screenTitles();
-  const pick = [
-    ...all.filter((t) => t.tier === 'opening').slice(0, 1),
-    ...all.filter((t) => t.tier === 'new').slice(0, 2),
-    ...all.filter((t) => t.tier === 'free').slice(0, 1),
-  ];
-  const rows: Row[] = pick.map((t) => ({
-    slug: t.slug,
-    name: t.name,
-    price: t.tier === 'free' ? 'Free' : t.price,
-    ink: t.ink,
-  }));
+  const ui = screenData();
 
   return (
     <Hold
@@ -99,7 +105,7 @@ export function Everywhere() {
         </div>
         <div className={styles.stage}>
           {BEATS.map((b, i) => (
-            <Device key={b.form} form={b.form} morph={i === 0} rows={rows} panels={PANELS} />
+            <Device key={b.form} form={b.form} morph={i === 0} ui={ui} panels={PANELS} />
           ))}
         </div>
       </div>
