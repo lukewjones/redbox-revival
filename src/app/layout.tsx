@@ -31,6 +31,20 @@ export const metadata: Metadata = {
   title: 'Redbox is back. Pay for the movie. Not the month.',
   description:
     'The red kiosk is back. Pick a film, pay for that film, and nothing else.',
+  // What a shared link shows. The image is opengraph-image.png beside this file.
+  metadataBase: new URL('https://redbox-revival.vercel.app'),
+  openGraph: {
+    title: 'Redbox is back.',
+    description: 'Pay for the movie. Not the month.',
+    url: '/',
+    siteName: 'Redbox',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Redbox is back.',
+    description: 'Pay for the movie. Not the month.',
+  },
   robots: { index: false, follow: false },
 };
 
