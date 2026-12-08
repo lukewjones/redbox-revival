@@ -1,0 +1,379 @@
+/*
+ * One device, three forms. Every form is a set of custom properties: body
+ * size (--w, --h, in units of --u), corners (--r), colour (--body, always
+ * the brand red: one shape, three forms), where the
+ * screen sits (--sx/--sy/--sw/--sh), the screen's type size (--fs), and which
+ * parts show (--k kiosk, --t TV, --p phone). The real properties read from
+ * them and transition, so changing form is a morph, not a swap.
+ *
+ * Flow: the three forms side by side. Pinned: only the first, and the beat
+ * changes its form.
+ */
+
+.layout {
+  display: grid;
+  gap: var(--s-6);
+  padding-block: var(--s-8);
+}
+
+.copy {
+  display: grid;
+  gap: var(--s-5);
+  align-content: start;
+}
+
+.beats {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.beat {
+  display: grid;
+  gap: var(--s-2);
+  padding-top: var(--s-3);
+  border-top: var(--hairline);
+}
+
+/* ---- The forms -------------------------------------------------------- */
+
+.device[data-form='kiosk'] {
+  --w: 44;
+  --h: 50;
+  --r: 0.8;
+  --body: var(--c-red);
+  --sx: 30%;
+  --sy: 22%;
+  --sw: 40%;
+  --sh: 36%;
+  --fs: 1.15;
+  --pt: 0.7em;
+  --k: 1;
+  --t: 0;
+  --p: 0;
+}
+
+.device[data-form='tv'],
+:global(:root[data-pin='on']) .hold[data-beat='1'] .morph {
+  --w: 80;
+  --h: 46;
+  --r: 1.2;
+  --body: var(--c-red);
+  --sx: 2.5%;
+  --sy: 4.5%;
+  --sw: 95%;
+  --sh: 91%;
+  --fs: 2.1;
+  --pt: 0.7em;
+  --k: 0;
+  --t: 1;
+  --p: 0;
+}
+
+.device[data-form='phone'],
+:global(:root[data-pin='on']) .hold[data-beat='2'] .morph {
+  --w: 24;
+  --h: 48;
+  --r: 3.6;
+  --body: var(--c-red);
+  --sx: 6%;
+  --sy: 5%;
+  --sw: 88%;
+  --sh: 90%;
+  --fs: 1.45;
+  --pt: 2.2em;
+  --k: 0;
+  --t: 0;
+  --p: 1;
+}
+
+/* ---- The device ------------------------------------------------------- */
+
+.device {
+  --morph: 1000ms var(--ease);
+  --fade: 450ms var(--ease);
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  padding-bottom: calc(5 * var(--u));
+}
+
+.body {
+  position: relative;
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  border-radius: calc(var(--r) * var(--u));
+  background: var(--body);
+  box-shadow: 0 0 0 1px var(--hairline-color);
+  overflow: hidden;
+  transition:
+    width var(--morph),
+    height var(--morph),
+    border-radius var(--morph),
+    background-color var(--morph);
+}
+
+.screen {
+  position: absolute;
+  z-index: 1;
+  left: var(--sx);
+  top: var(--sy);
+  width: var(--sw);
+  height: var(--sh);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  padding: var(--pt) 0.7em 0.7em;
+  border-radius: calc(0.5 * var(--u));
+  background: var(--c-ink);
+  color: var(--c-cream);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: calc(var(--fs) * var(--u));
+  line-height: 1.2;
+  overflow: hidden;
+  transition:
+    left var(--morph),
+    top var(--morph),
+    width var(--morph),
+    height var(--morph),
+    padding var(--morph),
+    font-size var(--morph);
+}
+
+.screenHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+  padding-bottom: 0.4em;
+  border-bottom: 1px solid color-mix(in srgb, var(--c-cream) 22%, transparent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.8em;
+}
+
+.mark {
+  padding: 0.15em 0.35em 0.1em;
+  border-radius: var(--r-1);
+  background: var(--c-red);
+  color: var(--c-cream);
+  font-family: var(--font-display), 'Arial Narrow', sans-serif;
+  font-stretch: var(--stretch-display);
+  font-weight: 800;
+  font-size: 1.15em;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.rows {
+  display: grid;
+  gap: 0.45em;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+  padding-bottom: 0.45em;
+  border-bottom: 1px solid color-mix(in srgb, var(--c-cream) 12%, transparent);
+}
+
+.name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.price {
+  flex: none;
+  padding: 0.1em 0.45em;
+  border-radius: var(--r-2);
+  color: var(--c-ink);
+  font-size: 0.85em;
+}
+
+.price[data-ink='cream'] { background: var(--c-cream); }
+.price[data-ink='lamp'] { background: var(--c-lamp); }
+.price[data-ink='screen'] { background: var(--c-screen); }
+
+/* ---- Parts that belong to one form ------------------------------------ */
+
+.header,
+.panel,
+.slot,
+.kick {
+  position: absolute;
+  opacity: var(--k);
+  transition: opacity var(--fade);
+}
+
+.header {
+  top: 3%;
+  left: 0;
+  right: 0;
+  color: var(--c-cream);
+  text-align: center;
+  font-family: var(--font-display), 'Arial Narrow', sans-serif;
+  font-stretch: var(--stretch-display);
+  font-weight: 800;
+  font-size: calc(5 * var(--u));
+  line-height: 1;
+}
+
+.panel {
+  top: 22%;
+  width: 21%;
+  height: 52%;
+  border: calc(0.5 * var(--u)) solid var(--c-ink);
+  border-radius: calc(0.3 * var(--u));
+  background: var(--c-ink);
+  overflow: hidden;
+}
+
+.panel svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.left {
+  left: 5%;
+}
+
+.right {
+  right: 5%;
+}
+
+.slot {
+  left: 34%;
+  top: 64%;
+  width: 32%;
+  height: 4%;
+  border: calc(0.5 * var(--u)) solid var(--c-ink);
+  background: var(--c-screen);
+}
+
+.kick {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10%;
+  background: var(--c-ink);
+}
+
+.notch,
+.homebar {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  border-radius: var(--r-2);
+  background: var(--c-red);
+  transform: translateX(-50%);
+  opacity: var(--p);
+  transition: opacity var(--fade);
+}
+
+.notch {
+  top: 6.5%;
+  width: 28%;
+  height: 2.6%;
+}
+
+.homebar {
+  bottom: 7%;
+  width: 34%;
+  height: 0.9%;
+  background: color-mix(in srgb, var(--c-cream) 55%, transparent);
+}
+
+.stand {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: calc(26 * var(--u));
+  height: calc(5 * var(--u));
+  transform: translateX(-50%);
+  opacity: var(--t);
+  transition: opacity var(--fade);
+}
+
+/* Neck and foot: two flat shapes. */
+.stand::before,
+.stand::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--c-red);
+}
+
+.stand::before {
+  top: 0;
+  width: 22%;
+  height: 80%;
+}
+
+.stand::after {
+  bottom: 0;
+  width: 100%;
+  height: 20%;
+  border-radius: var(--r-1);
+}
+
+/* ---- Flow: all three, side by side, on one shelf ---------------------- */
+
+.stage {
+  --u: clamp(3.4px, 0.5vw, 7px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--s-5);
+}
+
+@media (min-width: 880px) {
+  .layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+  }
+}
+
+/* ---- Pinned: one device, changing form with the beat ------------------ */
+
+:global(:root[data-pin='on']) .layout {
+  height: 100%;
+  padding-block: var(--s-6) var(--s-7);
+}
+
+:global(:root[data-pin='on']) .stage {
+  --u: min(0.92svh, 0.56vw);
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+:global(:root[data-pin='on']) .device:not(.morph) {
+  display: none;
+}
+
+:global(:root[data-pin='on']) .beats {
+  gap: 0;
+}
+
+:global(:root[data-pin='on']) .beat {
+  grid-area: 1 / 1;
+  border-top: 0;
+  opacity: 0;
+  transform: translateY(1rem);
+  transition:
+    opacity var(--dur-beat) var(--ease),
+    transform var(--dur-beat) var(--ease);
+}
+
+.hold[data-beat='0'] .beat:nth-child(1),
+.hold[data-beat='1'] .beat:nth-child(2),
+.hold[data-beat='2'] .beat:nth-child(3) {
+  opacity: 1;
+  transform: none;
+}
