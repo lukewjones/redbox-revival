@@ -1,5 +1,4 @@
 import { ScrollDirector } from '@/motion/director';
-import { App } from '@/sections/App';
 import { BackOn } from '@/sections/BackOn';
 import { SiteBar } from '@/sections/Brand';
 import { Ending, Footer } from '@/sections/Ending';
@@ -13,8 +12,8 @@ import { ThisWeek } from '@/sections/ThisWeek';
 import { YourNumbers } from '@/sections/YourNumbers';
 
 /*
- * The order follows the plan: what's back, the same Redbox as kiosk, TV and
- * phone, how it works (the app first),
+ * The order follows the plan: what's back, how it works (one Redbox as
+ * kiosk, TV and phone),
  * what it costs, why it's better, the kiosk for anyone who misses it, the
  * popcorn deal, what's new, and the first-night offer.
  */
@@ -27,7 +26,6 @@ export default function Page() {
         <Hero />
         <BackOn />
         <Everywhere />
-        <App />
         <Ladder />
         <TheMath />
         <YourNumbers />

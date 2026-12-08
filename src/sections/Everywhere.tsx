@@ -1,10 +1,10 @@
 import { PosterArt } from '@/art/Poster';
 import { CouchScene, LivingScene, LotScene } from '@/art/Vignettes';
-import { LADDER_FILM, TIERS, TITLES, titleBySlug } from '@/content/data';
+import { LADDER_FILM, TIERS, TITLES } from '@/content/data';
 import type { PosterSpec, Title } from '@/content/types';
 import { price } from '@/lib/money';
 import { Hold } from '@/motion/Hold';
-import { RedboxScreen, type ScreenFeature, type ScreenFilm } from './RedboxScreen';
+import { RedboxScreen, type ScreenFilm } from './RedboxScreen';
 import { PANELS } from './shared';
 import styles from './Everywhere.module.css';
 
@@ -12,30 +12,30 @@ type Form = 'kiosk' | 'tv' | 'phone';
 
 const BEATS = [
   { form: 'kiosk', heading: 'At the kiosk.', body: 'By the door of the store you were going to anyway.' },
-  { form: 'tv', heading: 'On your TV.', body: 'Free with ads, or rent the new one once.' },
-  { form: 'phone', heading: 'Anywhere at home.', body: 'On your phone or laptop. Couch, kitchen, bed.' },
+  { form: 'tv', heading: 'On your TV.', body: 'Open the app. Older movies are free, with a few ads.' },
+  { form: 'phone', heading: 'Anywhere at home.', body: 'Rent a new one once, on any screen. No subscription.' },
 ] as const satisfies ReadonlyArray<{ form: Form; heading: string; body: string }>;
 
-type ScreenData = { feature: ScreenFeature; fresh: ScreenFilm[]; free: ScreenFilm[] };
+type ScreenData = { films: ScreenFilm[]; first: string };
 
 function asFilm(t: Title): ScreenFilm {
   const tier = TIERS[t.tier];
-  return { slug: t.slug, name: t.name, price: tier.adSupported ? 'Free' : price(tier.price), ink: tier.ink, poster: t.poster };
+  const hours = Math.floor(t.minutes / 60);
+  return {
+    slug: t.slug,
+    name: t.name,
+    tier: t.tier,
+    price: tier.adSupported ? 'Free' : price(tier.price),
+    ink: tier.ink,
+    flag: tier.flag,
+    meta: `${t.year} · ${t.genre} · ${hours}h ${t.minutes % 60}m`,
+    poster: t.poster,
+  };
 }
 
-/** What the app shows: tonight's opening, then everything new, then everything free. */
+/** The whole catalog, with tonight's opening featured first. */
 function screenData(): ScreenData {
-  const lead = titleBySlug(LADDER_FILM);
-  const hours = Math.floor(lead.minutes / 60);
-  return {
-    feature: {
-      ...asFilm(lead),
-      flag: TIERS[lead.tier].flag,
-      meta: `${lead.year} · ${lead.genre} · ${hours}h ${lead.minutes % 60}m`,
-    },
-    fresh: TITLES.filter((t) => t.tier !== 'free' && t.slug !== lead.slug).map(asFilm),
-    free: TITLES.filter((t) => t.tier === 'free').map(asFilm),
-  };
+  return { films: TITLES.map(asFilm), first: LADDER_FILM };
 }
 
 /**
@@ -84,13 +84,14 @@ export function Everywhere() {
     <Hold
       id="everywhere"
       beats={3}
-      after="app"
+      after="prices"
       label="kiosk, TV and home"
       labelledBy="everywhere-title"
       className={`night ${styles.hold}`}
     >
       <div className={`wrap ${styles.layout}`}>
         <div className={styles.copy}>
+          <p className="mono quiet">How it works</p>
           <h2 id="everywhere-title" className="h2">
             Same Redbox. <em>Three ways in.</em>
           </h2>
@@ -102,6 +103,7 @@ export function Everywhere() {
               </li>
             ))}
           </ol>
+          <p className="mono quiet">Try it: tap a poster on the screen.</p>
         </div>
         <div className={styles.stage}>
           {BEATS.map((b, i) => (

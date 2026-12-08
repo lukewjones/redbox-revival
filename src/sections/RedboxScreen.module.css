@@ -75,6 +75,18 @@
   background: var(--c-dusk);
 }
 
+/* A newly picked film slides in. */
+:global(:root[data-motion='on']) .feature {
+  animation: swap 450ms var(--ease) both;
+}
+
+@keyframes swap {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em);
+  }
+}
+
 .featureArt {
   flex: none;
   width: 4.4em;
@@ -152,6 +164,18 @@
   position: relative;
   flex: none;
   width: 3.3em;
+  cursor: pointer;
+  transition: transform 200ms var(--ease);
+}
+
+.thumb:hover {
+  transform: translateY(-0.2em);
+}
+
+/* The film that's featured right now. */
+.thumb[data-current='yes'] .thumbArt {
+  outline: 0.15em solid var(--c-lamp);
+  outline-offset: 0.1em;
 }
 
 .thumbArt {

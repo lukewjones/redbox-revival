@@ -254,14 +254,6 @@ export const LINEUP = {
   titles: ['kettle-lake', 'orbit-ohio', 'moth-hour'],
 } as const satisfies Lineup<TitleSlug>;
 
-/** What the phone in "How it works" lists: two to rent, two free. */
-export const APP_PICKS = ['kettle-lake', 'moth-hour', 'low-tide-at-mercy', 'paper-lanterns'] as const satisfies readonly [
-  TitleSlug,
-  TitleSlug,
-  TitleSlug,
-  TitleSlug,
-];
-
 /** Where the kiosks stand. */
 export const KIOSK_PLACES = ['grocery stores', 'shopping centers', 'convenience stores', 'libraries'] as const;
 

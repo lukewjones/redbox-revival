@@ -1,35 +1,13 @@
-/*
- * Flow (default): copy, then the machine, every beat visible.
- * Pinned (:root[data-pin='on']): the stage holds; one beat at a time; the
- * camera moves in to the glass, down to the slot, and back out.
- */
-.hold {
-  --pinned-origin: 50% 58%;
-}
-
 .layout {
   display: grid;
   gap: var(--s-6);
-  padding-block: var(--s-8);
+  align-items: center;
 }
 
 .copy {
   display: grid;
   gap: var(--s-4);
   align-content: start;
-}
-
-.beats {
-  display: grid;
-  gap: var(--s-4);
-  margin-top: var(--s-3);
-}
-
-.beat {
-  display: grid;
-  gap: var(--s-2);
-  padding-top: var(--s-3);
-  border-top: var(--hairline);
 }
 
 .art {
@@ -58,7 +36,7 @@
    width-relative margins so it stays under the lamp at any size. */
 .rig {
   display: grid;
-  width: min(100%, 34rem);
+  width: min(100%, 40rem);
 }
 
 .lamp {
@@ -76,82 +54,22 @@
   margin-top: 37.5%;
 }
 
+/* The lot light warms up once, as the machine comes into view. */
+:global(:root[data-motion='on']) .light {
+  animation: warm 1.4s steps(1) 0.4s both;
+}
+
+@keyframes warm {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  18% { opacity: 0.1; }
+  30% { opacity: 1; }
+  38% { opacity: 0.3; }
+  52%, 100% { opacity: 1; }
+}
+
 @media (min-width: 880px) {
   .layout {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    align-items: start;
   }
-}
-
-/* ---- Pinned --------------------------------------------------------- */
-
-:global(:root[data-pin='on']) .layout {
-  height: 100%;
-  padding-block: var(--s-6) var(--s-7);
-  align-items: center;
-}
-
-:global(:root[data-pin='on']) .beats {
-  gap: 0;
-}
-
-:global(:root[data-pin='on']) .beat {
-  grid-area: 1 / 1;
-  opacity: 0;
-  transform: translateY(1rem);
-  transition:
-    opacity var(--dur-beat) var(--ease),
-    transform var(--dur-beat) var(--ease);
-}
-
-.hold[data-beat='0'] .beat:nth-child(1),
-.hold[data-beat='1'] .beat:nth-child(2),
-.hold[data-beat='2'] .beat:nth-child(3),
-.hold[data-beat='3'] .beat:nth-child(4) {
-  opacity: 1;
-  transform: none;
-}
-
-:global(:root[data-pin='on']) .art {
-  height: 100%;
-}
-
-:global(:root[data-pin='on']) .camera {
-  height: 100%;
-  padding: 0;
-  align-items: end;
-  transform-origin: var(--pinned-origin);
-  transition: transform var(--dur-beat) var(--ease);
-}
-
-/* Sized from the viewport, never from its own height: the machine inside is
-   placed by width-relative margins, so a height-driven width would be a
-   circular dependency the browser cannot settle. 800/940 is the rig's ratio. */
-:global(:root[data-pin='on']) .rig {
-  width: min(100%, calc(74svh * 800 / 940));
-  margin-bottom: 3svh;
-}
-
-:global(:root[data-pin='on']) .light {
-  opacity: min(1, calc(var(--p, 0) * 40));
-}
-
-.hold[data-beat='1'] .camera {
-  transform: scale(1.7);
-}
-
-.hold[data-beat='2'] .camera {
-  transform: translateY(-18%) scale(1.35);
-}
-
-/* The case slides out on its own beat, unless someone is already using the machine. */
-.hold[data-beat='2'] [data-phase='browse'] [data-part='disc'],
-.hold[data-beat='3'] [data-phase='browse'] [data-part='disc'] {
-  transform: none;
-  transition: transform 1100ms var(--ease);
-}
-
-/* Unpinned, the camera never moves. */
-:global(:root[data-pin='off']) .camera {
-  transform: none;
 }

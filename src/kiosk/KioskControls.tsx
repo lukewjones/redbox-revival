@@ -32,7 +32,7 @@ type Phase =
   | { readonly kind: 'retracted'; readonly title: ScreenTitle }
   | { readonly kind: 'empty' };
 
-const PER_PAGE = 4;
+const PER_PAGE = 3;
 const ATTRACT_AFTER_MS = 45_000;
 const DISPENSE_MS = 1_500;
 const UNCLAIMED_MS = 20_000;

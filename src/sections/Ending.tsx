@@ -1,5 +1,5 @@
 import { Billboard } from '@/art/Campaign';
-import { FIRST_NIGHT, LINE } from '@/content/data';
+import { FIRST_NIGHT } from '@/content/data';
 import { PANELS } from './shared';
 import { Reveal } from '@/motion/Reveal';
 import { Wordmark } from './Brand';
@@ -14,9 +14,7 @@ export function Ending() {
           <h2 id="welcome-title" className="display">
             Welcome <em>back.</em>
           </h2>
-          <p className={`h3 ${styles.sub}`}>
-            {LINE.first} {LINE.second}
-          </p>
+          <p className={`h3 ${styles.sub}`}>See you at movie night.</p>
         </Reveal>
         <div className={styles.offer}>
           <p className="mono quiet">First movie night</p>

@@ -34,7 +34,7 @@ export function ThisWeek() {
             );
           })}
         </ul>
-        <a className={styles.cta} href="#app">
+        <a className={styles.cta} href="#everywhere">
           Rent it in the app
         </a>
       </div>
